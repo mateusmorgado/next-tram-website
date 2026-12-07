@@ -11,6 +11,22 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const pad = n => String(n).padStart(2, '0');
   const mmss = s => `${Math.floor(s / 60)}:${pad(Math.max(0, Math.floor(s % 60)))}`;
+  // index.html is English, de.html German (built from index.html by tools/i18n/build.mjs)
+  const DE = (doc.lang || '').toLowerCase().startsWith('de');
+  const L = DE ? {
+    num: 'de-DE', count: 'de-DE', now: 'jetzt', show: 'Zeig mir, wie', hide: 'Ausblenden',
+    min: n => `${n} Min.`, walk: n => `${n} Min. Fußweg`, leaveNow: 'Jetzt los', leaveIn: n => `Los in ${n} Min.`,
+    statsDown: 'Die Live-Zahlen sind gerade nicht erreichbar. Sie kommen von <a class="mono" href="https://app.nexttram.morgado.tech/api/stats" target="_blank" rel="noopener">/api/stats</a>, ein Redis-Zähler pro Funktion und Tag.'
+  } : {
+    num: 'en-GB', count: 'en-US', now: 'now', show: 'Show me how', hide: 'Hide',
+    min: n => `${n} min`, walk: n => `${n} min walk`, leaveNow: 'Leave now', leaveIn: n => `Leave in ${n} min`,
+    statsDown: 'The live counts can&rsquo;t be reached right now. They come from <a class="mono" href="https://app.nexttram.morgado.tech/api/stats" target="_blank" rel="noopener">/api/stats</a>, one Redis counter per function and day.'
+  };
+  // the EN/DE switch: remember the choice (index.html then stops sending German browsers to de.html) and keep the section
+  $$('[data-lang]').forEach(a => a.addEventListener('click', () => {
+    try { localStorage.setItem('nt:lang', a.dataset.lang); } catch (e) {}
+    if (location.hash) a.href = a.getAttribute('href') + location.hash;
+  }));
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   // run a loop only while its element is on screen
   const seen = el => { const st = { on: true }; if (el && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { st.on = e.isIntersecting; }).observe(el); return st; };
@@ -226,7 +242,7 @@
   if (making && typeof making.showModal === 'function') {
     const tabs = $$('[data-making-tab]', making);
     let nums = [];
-    const show = (d, v) => { d.textContent = (d.dataset.pre || '') + Math.round(v).toLocaleString('en-US'); };
+    const show = (d, v) => { d.textContent = (d.dataset.pre || '') + Math.round(v).toLocaleString(L.count); };
     let raf = 0;
     const countUp = () => {
       cancelAnimationFrame(raf);
@@ -333,7 +349,7 @@
           r = pool[Math.floor(Math.random() * pool.length)] || list[0];
           r.min -= 1;
         }
-        show(r, r.min === 0 ? 'now' : r.min + ' min');
+        show(r, r.min === 0 ? L.now : r.min + ' min');
         last = r;
       }
       setTimeout(step, 6000 + Math.random() * 5000);
@@ -360,7 +376,7 @@
       const open = htoggle.getAttribute('aria-expanded') !== 'true';
       htoggle.setAttribute('aria-expanded', String(open));
       hparts.hidden = !open;
-      const lab = $('[data-how-label]', htoggle); if (lab) lab.textContent = open ? 'Hide' : 'Show me how';
+      const lab = $('[data-how-label]', htoggle); if (lab) lab.textContent = open ? L.hide : L.show;
       if (open) how.dispatchEvent(new Event('how:open'));
       if (hasGsap) ScrollTrigger.refresh(); // the pinned run further down must start from the new height
       if (lenis) lenis.resize();
@@ -411,11 +427,11 @@
     if (board) {
       const note = $('[data-stats-note]', how);
       const countTo = (el, n) => {
-        if (reduce) { el.textContent = n.toLocaleString('en-GB'); return; }
+        if (reduce) { el.textContent = n.toLocaleString(L.num); return; }
         const t0 = performance.now(), dur = 900;
         const stepN = now => {
           const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-          el.textContent = Math.round(n * e).toLocaleString('en-GB');
+          el.textContent = Math.round(n * e).toLocaleString(L.num);
           if (k < 1) requestAnimationFrame(stepN);
         };
         requestAnimationFrame(stepN);
@@ -432,7 +448,7 @@
       };
       const fail = () => {
         board.dataset.state = 'error';
-        if (note) note.innerHTML = 'The live counts can&rsquo;t be reached right now. They come from <a class="mono" href="https://app.nexttram.morgado.tech/api/stats" target="_blank" rel="noopener">/api/stats</a>, one Redis counter per function and day.';
+        if (note) note.innerHTML = L.statsDown;
       };
       const load = () => {
         const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -515,14 +531,14 @@
       STOPS.forEach(s => { s.next -= dt; while (s.next < s.walk * 60) s.next += s.every; });
       const best = STOPS.reduce((a, b) => (b.next < a.next ? b : a));
       STOPS.forEach((s, i) => {
-        const el = $(`[data-sc-min="${i}"]`); if (el) el.textContent = `${Math.floor(s.next / 60)} min`;
+        const el = $(`[data-sc-min="${i}"]`); if (el) el.textContent = L.min(Math.floor(s.next / 60));
         if (cards[i]) cards[i].classList.toggle('is-best', s === best);
       });
       app.stop.textContent = best.name; app.line.textContent = best.line; app.line.dataset.line = best.line; app.dest.textContent = `→ ${best.dest}`;
       app.ghost.textContent = best.short; app.min.textContent = mmss(best.next); // big mm:ss timer, like the watch
-      app.sec.textContent = `${Math.floor(best.next / 60)} min`; app.walk.textContent = `${best.walk} min walk`;
+      app.sec.textContent = L.min(Math.floor(best.next / 60)); app.walk.textContent = L.walk(best.walk);
       const leave = Math.floor((best.next - best.walk * 60) / 60);
-      app.leave.textContent = leave <= 0 ? 'Leave now' : `Leave in ${leave} min`;
+      app.leave.textContent = leave <= 0 ? L.leaveNow : L.leaveIn(leave);
       // the watch shows the same answer as the phone
       if (W.time) {
         W.stop.textContent = best.name; W.dest.textContent = `→ ${best.dest}`;

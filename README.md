@@ -17,6 +17,18 @@ npx serve .        # or: python3 -m http.server
 | `assets/video/` | `ask`, `leave`, `run` films at 720p and 1080p, plus posters |
 | `assets/img/photo/` | Tram photos at 1200 and 2400 px, WebP and JPG |
 
+## German (de.html)
+
+`de.html` is the German page, generated from `index.html` with the translations in `tools/i18n/de.mjs`:
+
+```bash
+node tools/i18n/build.mjs
+```
+
+Run it after every change to `index.html` and commit `de.html` with it. If an English fragment in `de.mjs` no longer appears in `index.html`, the script stops and lists it, so the German page never goes stale silently. Strings set by JavaScript are in the `L` table at the top of `main.js`, and the app animations follow `<html lang>` (see `tools/app-demos/i18n-stub.ts`).
+
+The EN/DE switch sits in the nav. Browsers whose first language is German are sent from `/` to `de.html` until the visitor picks a language with the switch (saved as `nt:lang` in localStorage).
+
 ## Intro
 
 A 1.4 s intro plays once per visit: an LVB tram and a BVG tram cross through "nextTram." from opposite ends, the full stop turns green, and the word drops into its place in the hero. Any click, key, scroll or touch skips it, and it never plays with reduced motion or without JS. Add `?intro` to the URL to see it again (`/?intro`).

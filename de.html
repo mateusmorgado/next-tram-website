@@ -1,0 +1,813 @@
+<!doctype html>
+<!-- Generated from index.html by tools/i18n/build.mjs. Edit index.html and tools/i18n/de.mjs, not this file. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nextTram</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Frag deinen Sprachassistenten, wann die nächste Bahn fährt. Live-Abfahrten von LVB und BVG, deine Haltestelle, deine Richtung, dein Gehtempo. Für Handy und Wear OS.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="de" href="de.html">
+<link rel="alternate" hreflang="x-default" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wght@8..144,-10..0,300..800&family=Roboto+Mono:wght@400;500&family=Doto:wght@600..900&display=swap">
+<link rel="stylesheet" href="assets/app-demos/intro.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Intro (about 1.4 s, once per visit): an LVB tram from Leipzig and a BVG tram from Berlin cross
+     through "nextTram." from opposite ends and leave the letters lit, the full stop turns go green,
+     and the word drops into its place in the hero as the screen lifts. Any click, key or scroll
+     skips it; reduced motion and no-JS visitors never see it. Add ?intro to the URL to replay it. -->
+<script>
+(function (h) {
+  if (h.hasAttribute('data-lang-redirect')) return; // on the way to de.html: let the intro play there
+  // play once per visit (or with ?intro), never with reduced motion
+  var seen = false, force = /[?&]intro\b/.test(location.search);
+  try { seen = !!sessionStorage.getItem('nt:intro'); sessionStorage.setItem('nt:intro', '1'); } catch (e) {}
+  if ((seen && !force) || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  h.classList.add('js-intro');
+  // any click, key, wheel or touch skips it
+  var on = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+  var skip = function () { if (!h.classList.contains('intro-done')) h.classList.add('intro-skip'); on.forEach(function (t) { removeEventListener(t, skip, true); }); };
+  on.forEach(function (t) { addEventListener(t, skip, { capture: true, passive: true }); });
+  // start as soon as the display face is in (cached: at once), so the word never swaps fonts mid-run
+  var go = function () { requestAnimationFrame(function () { h.classList.add('intro-play'); }); };
+  var face = document.fonts && document.fonts.load ? document.fonts.load('700 100px "Roboto Flex"') : null;
+  Promise.race([face, new Promise(function (r) { setTimeout(r, 600); })]).then(go, go);
+})(document.documentElement);
+</script>
+<div class="loader" aria-hidden="true" data-loader>
+  <div class="loader__stage">
+    <p class="loader__word" data-loader-word><span class="loader__ghost">nextTram.</span><span class="loader__fill loader__fill--l">nextTram.</span><span class="loader__fill loader__fill--r">nextTram.</span><span class="loader__tram loader__tram--lvb">nextTram.</span><span class="loader__tram loader__tram--bvg">nextTram.</span><span class="loader__stop">nextTram<b>.</b></span></p>
+    <p class="loader__meta mono"><span>LVB Leipzig &rarr;</span><span>&larr; BVG Berlin</span></p>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+
+<header class="nav" data-nav>
+  <a class="nav__brand" href="#top" aria-label="nextTram, nach oben">
+    <img class="nav__mark" src="assets/img/icon.svg" alt="" width="30" height="30">
+    <span>nextTram</span>
+  </a>
+  <nav class="nav__links" aria-label="Bereiche">
+    <a href="#bridge">So funktioniert’s</a>
+    <a href="#walk">Dein Tempo</a>
+    <a href="#app">Die App</a>
+    <a class="nav__alexa" href="#assistants"><i></i><span>KI-Assistenten</span></a>
+    <span class="nav__lang" role="group" aria-label="Language / Sprache"><a href="./" hreflang="en" lang="en" data-lang="en">EN</a><a href="de.html" hreflang="de" lang="de" data-lang="de" aria-current="page">DE</a></span>
+    <a class="nav__cta" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener">App öffnen</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO: one short edit intercutting the three films ============ -->
+  <section class="hero" data-hero>
+    <div class="hero__reel" data-reel>
+      <figure class="reel__clip">
+        <video muted playsinline loop preload="metadata" poster="assets/video/hero-poster.jpg" data-src="assets/video/hero" data-hero-video></video>
+      </figure>
+      <div class="film-tone" aria-hidden="true"></div><div class="fine-grain" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero__inner">
+
+      <h1 class="hero__title" data-hero-title>
+        <span class="line"><span class="word">Frag</span> <span class="word serif">einfach.</span></span>
+        <span class="line"><span class="word word--trams">nextTram.<span class="tram tram--lvb" aria-hidden="true">nextTram.</span><span class="tram tram--bvg" aria-hidden="true">nextTram.</span></span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__lede"><strong>nextTram</strong> ist die Tram-App, die dir genau das sagt, was du wissen willst: wann die nächste Bahn fährt.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--ghost" href="#android"><span>Mehr erfahren</span><span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn--primary" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener" data-magnetic><span>App öffnen</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANDROID: download the APK (always the newest build of the android-latest release) ============ -->
+  <section class="apk" id="android" aria-labelledby="apk-title">
+    <div class="wrap">
+      <div class="apk__card">
+        <div class="apk__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="5" width="30" height="54" rx="7"/><path d="M28 10.5h8"/><path d="M32 21v18M24.5 32 32 39.5 39.5 32"/><path d="M25 47h14"/></svg>
+        </div>
+        <div class="apk__copy">
+          <p class="apk__kick"><b>Android</b><span>Direkter Download &middot; .apk</span></p>
+          <h2 class="apk__title" id="apk-title">nextTram, <span>jetzt auf deinem Android.</span></h2>
+          <p class="apk__lede">Die ganze App auf deinem Startbildschirm: <strong>Live-Abfahrten und wann du losmusst</strong>, nur einen Tipp entfernt. Lade die .apk auf deinem Handy herunter, öffne sie und erlaube die Installation.</p>
+          <div class="apk__btns">
+            <a class="btn btn--primary apk__btn" href="https://github.com/mateusmorgado/next-tram/releases/download/android-latest/NextTram.apk" download data-magnetic>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+              <span>.apk herunterladen</span>
+            </a>
+            <a class="apk__more" href="https://github.com/mateusmorgado/next-tram/releases/tag/android-latest" target="_blank" rel="noopener">Versionshinweise auf GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <p class="apk__meta mono"><span>Android 7+</span><span>3.5&nbsp;MB</span><span>Immer die neueste Version</span></p>
+        </div>
+        <figure class="apk__qr">
+          <svg viewBox="-2 -2 45 45" shape-rendering="crispEdges" role="img" aria-label="QR-Code, der die nextTram-App für Android herunterlädt"><rect x="-2" y="-2" width="45" height="45" fill="#fff"/><path stroke="#101114" d="M0 0.5h7m2 0h5m1 0h2m1 0h3m2 0h1m4 0h5m1 0h7M0 1.5h1m5 0h1m4 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m2 0h2m5 0h2m1 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h5m1 0h1m7 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h4m1 0h3m4 0h3m9 0h1M0 8.5h1m1 0h5m2 0h2m2 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h5M0 9.5h1m1 0h4m2 0h3m1 0h1m2 0h1m3 0h2m2 0h2m3 0h9m1 0h1m1 0h1M1 10.5h2m2 0h2m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m4 0h2m1 0h1m1 0h1m1 0h2M2 11.5h1m1 0h2m1 0h1m4 0h1m7 0h2m4 0h3m1 0h6m1 0h1m1 0h1M2 12.5h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h4m3 0h2m1 0h3m1 0h1m1 0h1m5 0h2M0 13.5h1m1 0h4m1 0h6m1 0h2m2 0h1m1 0h2m2 0h1m2 0h3m3 0h4m3 0h1M1 14.5h4m1 0h2m5 0h1m2 0h1m2 0h1m1 0h2m3 0h1m2 0h1m2 0h2m2 0h1m1 0h1M0 15.5h1m1 0h2m7 0h1m1 0h1m2 0h1m2 0h4m1 0h1m3 0h1m1 0h2m2 0h4m2 0h1M0 16.5h1m1 0h1m2 0h2m2 0h4m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M1 17.5h1m1 0h3m2 0h6m1 0h3m2 0h4m1 0h1m2 0h1m1 0h3m1 0h4m2 0h1M0 18.5h4m2 0h1m1 0h4m4 0h2m2 0h2m3 0h4m1 0h1m1 0h1m1 0h1m1 0h3M0 19.5h2m1 0h1m3 0h1m3 0h1m2 0h2m1 0h6m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1M0 20.5h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1M1 21.5h1m1 0h3m2 0h2m3 0h2m1 0h1m1 0h3m1 0h2m1 0h1m2 0h2m1 0h4m1 0h1m2 0h2M0 22.5h1m2 0h2m1 0h1m2 0h1m3 0h2m1 0h3m1 0h3m1 0h4m2 0h1m2 0h1m1 0h2m1 0h1M0 23.5h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1M0 24.5h2m1 0h2m1 0h2m1 0h2m1 0h1m1 0h4m4 0h1m1 0h6m1 0h1m6 0h3M0 25.5h2m1 0h3m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h1m2 0h1m2 0h1m1 0h5M0 26.5h3m1 0h4m1 0h1m7 0h1m3 0h2m3 0h2m4 0h2m2 0h1M1 27.5h1m1 0h2m3 0h3m1 0h1m1 0h3m3 0h4m2 0h2m2 0h3m2 0h1m1 0h1m1 0h1M2 28.5h2m1 0h2m1 0h2m1 0h3m2 0h2m2 0h1m1 0h4m2 0h4m5 0h2M0 29.5h1m3 0h1m2 0h3m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h4m1 0h2M0 30.5h1m1 0h2m1 0h4m1 0h3m5 0h1m1 0h1m2 0h2m1 0h3m4 0h6M0 31.5h1m2 0h2m2 0h1m2 0h4m4 0h1m2 0h3m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1M0 32.5h1m3 0h4m1 0h3m1 0h5m4 0h6m1 0h1m2 0h5m1 0h1M8 33.5h2m1 0h2m3 0h1m2 0h1m2 0h2m4 0h2m2 0h1m3 0h5M0 34.5h7m3 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M0 35.5h1m5 0h1m1 0h2m1 0h2m1 0h1m5 0h1m5 0h1m2 0h2m1 0h1m3 0h2M0 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h4m3 0h2m3 0h5m1 0h1m1 0h1M0 37.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1M0 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m3 0h2m3 0h1m1 0h2m2 0h1m1 0h5M0 39.5h1m5 0h1m3 0h5m6 0h3m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M0 40.5h7m1 0h2m2 0h1m1 0h3m3 0h1m1 0h5m2 0h1m1 0h1m2 0h3m1 0h1"/></svg>
+          <figcaption>Am Computer?<br>Scanne ihn mit dem Handy.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTEGRATIONS: one card each, swipe sideways ============ -->
+  <section class="integr" id="assistants" aria-labelledby="integr-title">
+    <div class="wrap integr__head">
+      <div>
+        <p class="label">KI-Assistenten</p>
+        <h2 class="h-lg integr__swap" id="integr-title" data-swap><span class="integr__a">LVB und BVG reden nicht mit deinem Assistenten. <span class="hl">nextTram schon.</span></span><span class="integr__b" aria-hidden="true">Frag den, den du schon nutzt.</span></h2>
+      </div>
+      <div class="integr__nav">
+        <span class="integr__hint mono">Wischen für mehr &rarr;</span>
+        <button type="button" class="integr__btn" data-integr-prev aria-label="Vorheriger Assistent">&larr;</button>
+        <button type="button" class="integr__btn" data-integr-next aria-label="Nächster Assistent">&rarr;</button>
+      </div>
+    </div>
+    <div class="integr__track" data-integr tabindex="0" aria-label="Assistenten, seitlich scrollen">
+
+      <article class="icard icard--alexa" aria-labelledby="ic-alexa">
+        <div class="icard__copy">
+          <p class="icard__kick"><b>Alexa</b><span>Live im Alexa Skill Store</span></p>
+          <h3 class="icard__title" id="ic-alexa">Jetzt live auf <span>Amazon Alexa.</span></h3>
+          <p class="icard__lede">nextTram hat <strong>Amazons Skill-Zertifizierung</strong> bestanden. Aktiviere den Skill kostenlos, und jeder Echo bei dir zu Hause weiß, <strong>wann du zur Bahn losmusst</strong>, mit Live-Zeiten und Verspätungen für Leipzig und Berlin.</p>
+          <a class="btn btn--alexa" href="https://www.amazon.de/dp/B0HQ7KN3S1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Bei Amazon aktivieren</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="icard__say">
+          <li><small>Du</small>&bdquo;Alexa, frag next tram, wann kommt die nächste Bahn?&ldquo;</li>
+          <li><small>Alexa</small>Die 3 Richtung Hauptbahnhof kommt in 6&nbsp;Minuten. Geh in 2&nbsp;Minuten los.</li>
+        </ul>
+      </article>
+
+      <article class="icard icard--mcp" aria-labelledby="ic-mcp">
+        <div class="icard__copy">
+          <p class="icard__kick"><b>MCP</b><span>Claude &middot; ChatGPT</span></p>
+          <h3 class="icard__title" id="ic-mcp">Claude und ChatGPT <span>kennen deine Bahn.</span></h3>
+          <p class="icard__lede">nextTram hat einen eigenen <strong>MCP-Server</strong>. Füg deinen persönlichen Link als Connector in <strong>Claude</strong> oder <strong>ChatGPT</strong> hinzu, und sie antworten für deine eigenen Haltestellen und deinen Weg. Keine Anmeldung, nichts zu installieren.</p>
+          <a class="btn btn--mcp" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener"><span>Hol dir deinen Link in der App</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="icard__say">
+          <li><small>Du, an Claude</small>Wann kommt meine nächste Bahn?</li>
+          <li><small>Claude &middot; über nextTram</small>Die 3 Richtung Hauptbahnhof fährt in 6&nbsp;Minuten ab Torgauer Platz. Geh in&nbsp;2 los.</li>
+        </ul>
+      </article>
+
+      <article class="icard icard--siri" aria-labelledby="ic-siri">
+        <div class="icard__copy">
+          <p class="icard__kick"><b>Siri</b><span>Kurzbefehle &middot; iPhone, Apple Watch, CarPlay</span></p>
+          <h3 class="icard__title" id="ic-siri">Hey Siri, <span>wann kommt die nächste Bahn?</span></h3>
+          <p class="icard__lede">Ein <strong>Kurzbefehl</strong> mit zwei Schritten liest dir die Antwort vor, auf dem iPhone, der Apple Watch und in CarPlay. Die App führt dich durch die Einrichtung und trägt deinen Link ein.</p>
+          <a class="btn btn--siri" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener"><span>Kurzbefehl einrichten</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="icard__say">
+          <li><small>Du</small>Hey Siri, wann kommt die nächste Bahn?</li>
+          <li><small>Siri</small>Geh in 2 Minuten los, Bahn 3 Richtung Hauptbahnhof.</li>
+        </ul>
+      </article>
+
+    </div>
+    <div class="wrap integr__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+  </section>
+
+  <!-- ============ TICKER: a stop display ============ -->
+  <div class="ticker" role="img" aria-label="Anzeigetafel mit den nächsten Bahnen in Leipzig und Berlin.">
+    <div class="ticker__track dot" data-marquee aria-hidden="true">
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+    </div>
+  </div>
+
+  <!-- ============ 01 THE APP: phone + watch, over photo ============ -->
+  <section class="stops" id="app">
+    <picture>
+      <source type="image/webp" srcset="assets/img/photo/leipzig-crossing-1200.webp 1200w, assets/img/photo/leipzig-crossing-2400.webp 2400w" sizes="(orientation: portrait) 230vh, 100vw">
+      <img data-parallax src="assets/img/photo/leipzig-crossing-1200.jpg" srcset="assets/img/photo/leipzig-crossing-1200.jpg 1200w, assets/img/photo/leipzig-crossing-2400.jpg 2400w" sizes="(orientation: portrait) 230vh, 100vw" alt="Zwei Leipziger Straßenbahnen kreuzen sich an einer Kreuzung unter rosa Abendhimmel" loading="lazy">
+    </picture>
+    <div class="wrap grid12 stops__inner">
+      <div class="stops__text">
+        <p class="label label--light">(01) Die App</p>
+        <div class="says" data-says>
+          <div class="says__item is-on">
+            <h2 class="h-xl">Ein klarer Bildschirm. Eine&nbsp;Antwort.</h2>
+            <p class="body-lg">Öffne nextTram, und als Erstes siehst du, wann du losmusst. Keine Menüs, kein Suchformular, keine Angebote zum Wegscrollen.</p>
+          </div>
+          <div class="says__item">
+            <p class="h-xl" role="presentation">Zwischen zwei Haltestellen? Nimm&nbsp;beide.</p>
+            <p class="body-lg">Leg zwei Haltestellen an, jede mit ihrem eigenen Fußweg. nextTram prüft beide gleichzeitig und sagt dir, zu welcher du gehen sollst.</p>
+          </div>
+          <div class="says__item">
+            <p class="h-xl" role="presentation">Nichts, was du nicht&nbsp;brauchst.</p>
+            <p class="body-lg">Keine Tickets, Karten oder News. Verspätungen und dein Fußweg sind schon eingerechnet, also zeigt der Bildschirm nur die Bahn, die Haltestelle und wann du losmusst.</p>
+          </div>
+        </div>
+      </div>
+      <!-- App dark UI, rebuilt in HTML -->
+      <div class="device" role="img" aria-label="Die nextTram-App im dunklen Design mit Beispiel-Abfahrten, und dieselbe Antwort auf einer Wear-OS-Uhr">
+        <div class="phone">
+          <div class="app">
+            <div class="app__bar"><span class="app__logo"></span><div><b>nextTram</b><small>Leipzig &middot; LVB</small></div></div>
+            <div class="app__chips"><span class="on">Hbf</span><span>Augustusplatz</span><span>Berlin M10</span></div>
+            <div class="app__route">Edlichstraße / Torgauer Platz &rarr; Hauptbahnhof</div>
+            <div class="app__hero">
+              <small>GEH ZUR HALTESTELLE</small>
+              <b class="app__stop" data-app-stop>Torgauer Platz</b>
+              <div class="app__line"><span class="badge" data-app-line data-line="3">3</span><span data-app-dest>&rarr; Knautkleeberg</span></div>
+              <div class="app__count"><span data-app-min>6:29</span><em data-app-sec>6 Min.</em></div>
+              <span class="app__ghost" aria-hidden="true" data-app-ghost>TP</span>
+              <div class="app__leave"><span>&#x1F6B6; <b data-app-leave>Los in 2 Min.</b></span><small data-app-walk>4 Min. Fußweg</small></div>
+            </div>
+            <div class="app__stops">
+              <div class="app__stopcard" data-stopcard="0"><small>Halt 1 &middot; 2 Min. Weg</small><b>Edlichstraße</b><span><i class="badge" data-line="7">7</i> <em data-sc-min="0">10 Min.</em></span></div>
+              <div class="app__stopcard is-best" data-stopcard="1"><small>Halt 2 &middot; 4 Min. Weg <u>Beste</u></small><b>Torgauer Platz</b><span><i class="badge" data-line="3">3</i> <em data-sc-min="1">6 Min.</em></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="device__watch" aria-hidden="true">
+          <div class="watch__body">
+            <div class="watch__face">
+              <span class="watch__ghost" data-w-ghost data-line="3">3</span>
+              <b class="watch__stop" data-w-stop>Torgauer Platz</b>
+              <span class="watch__line"><i class="badge" data-w-line data-line="3">3</i> <span data-w-dest>&rarr; Knautkleeberg</span></span>
+              <span class="watch__time" data-w-time>6:29</span>
+              <span class="watch__leave">&#x1F6B6; <span data-w-leave>Los in 2 Min.</span></span>
+            </div>
+          </div>
+        </div>
+        <p class="device__note mono">Live-Demo &middot; Handy und Wear OS &middot; Beispieldaten</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 HOW IT WORKS: the architecture, drawn as a line map, with live numbers ============
+       Every fact here is checked against the app repo (github.com/mateusmorgado/next-tram).
+       The call counts load live from the production API (/api/stats); the departures are samples. -->
+  <section class="how" id="bridge" aria-labelledby="how-title" data-how>
+    <div class="wrap">
+      <header class="grid12 how__intro">
+        <p class="label">(02) So funktioniert’s</p>
+        <h2 class="h-lg" id="how-title">So verbindet sich die App mit deinem Assistenten, ganz ohne Login.</h2>
+        <button type="button" class="how__toggle" aria-expanded="false" aria-controls="how-body" data-how-toggle><span data-how-label>Zeig mir, wie</span> <i aria-hidden="true">&darr;</i></button>
+      </header>
+    </div>
+    <div class="how__body" id="how-body" hidden>
+    <div class="wrap">
+        <p class="body-lg how__lede">nextTram speichert keine Kopie des Fahrplans und keine Datenbank seiner Nutzer. Dein Handy liest die öffentlichen Fahrpläne selbst, und sieben kleine Serverless-Funktionen auf Vercel springen nur für die Assistenten ein, die keine App ausführen können. Das ist der ganze Stack, mit Live-Zahlen aus dem Betrieb.</p>
+
+      <!-- The system as a tram line map: one line per way of asking -->
+      <figure class="how-map" data-how-map>
+        <svg class="how-map__svg how-map__svg--wide" viewBox="0 0 1200 500" role="img" aria-labelledby="how-map-desc">
+          <rect class="hm-zone" x="318" y="122" width="444" height="358" rx="26"/>
+          <text class="hm-zone__t" x="342" y="456">VERCEL</text>
+          <text class="hm-zone__s" x="342" y="472">7 Serverless-Funktionen</text>
+          <text class="hm-zone__t" x="949" y="40">ÖFFENTLICHE FAHRPLÄNE</text>
+          <text class="hm-zone__s" x="949" y="56">keine API-Keys</text>
+
+          <g class="hm-ln" data-ln="app" style="--c:#ffd400">
+            <path id="hm-p-app" d="M236 84H960"/>
+            <text class="hm-note" x="598" y="70" text-anchor="middle">Abfahrten direkt vom Handy, kein Server dazwischen</text>
+          </g>
+          <g class="hm-ln hm-ln--dash" data-ln="sync" style="--c:#a7a9b0">
+            <path id="hm-p-sync" d="M236 164H860"/>
+            <path d="M640 239V164"/>
+          </g>
+          <g class="hm-ln" data-ln="mcp" style="--c:#e8845f"><path id="hm-p-mcp" d="M236 250H640L708 318H960"/></g>
+          <g class="hm-ln" data-ln="siri" style="--c:#9d8cff"><path id="hm-p-siri" d="M236 330H960"/></g>
+          <g class="hm-ln" data-ln="alexa" style="--c:#00caff"><path id="hm-p-alexa" d="M236 410H640L708 342H960"/></g>
+
+          <!-- trams running on each line (hidden with reduced motion) -->
+          <g class="hm-trams" aria-hidden="true">
+            <circle r="5" data-ln="app"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#hm-p-app"/></animateMotion></circle>
+            <circle r="5" data-ln="mcp"><animateMotion dur="7s" begin="1.2s" repeatCount="indefinite"><mpath href="#hm-p-mcp"/></animateMotion></circle>
+            <circle r="5" data-ln="siri"><animateMotion dur="6.5s" begin="2.6s" repeatCount="indefinite"><mpath href="#hm-p-siri"/></animateMotion></circle>
+            <circle r="5" data-ln="alexa"><animateMotion dur="7.5s" begin=".6s" repeatCount="indefinite"><mpath href="#hm-p-alexa"/></animateMotion></circle>
+            <circle r="4" data-ln="sync"><animateMotion dur="9s" begin="3.4s" repeatCount="indefinite"><mpath href="#hm-p-sync"/></animateMotion></circle>
+          </g>
+
+          <!-- line badges -->
+          <g class="hm-badge" data-ln="app" style="--c:#ffd400"><rect x="266" y="72" width="52" height="24" rx="6"/><text x="292" y="89">App</text></g>
+          <g class="hm-badge" data-ln="sync" style="--c:#a7a9b0"><rect x="266" y="152" width="52" height="24" rx="6"/><text x="292" y="169">Sync</text></g>
+          <g class="hm-badge" data-ln="mcp" style="--c:#e8845f"><rect x="266" y="238" width="52" height="24" rx="6"/><text x="292" y="255">MCP</text></g>
+          <g class="hm-badge" data-ln="siri" style="--c:#9d8cff"><rect x="266" y="318" width="52" height="24" rx="6"/><text x="292" y="335">Siri</text></g>
+          <g class="hm-badge" data-ln="alexa" style="--c:#00caff"><rect x="266" y="398" width="52" height="24" rx="6"/><text x="292" y="415">Alexa</text></g>
+
+          <!-- who asks -->
+          <rect class="hm-ix" x="225" y="73" width="22" height="102" rx="11"/>
+          <circle class="hm-st" cx="236" cy="250" r="9"/>
+          <circle class="hm-st" cx="236" cy="330" r="9"/>
+          <circle class="hm-st" cx="236" cy="410" r="9"/>
+          <text class="hm-name" x="208" y="120" text-anchor="end">Dein Handy</text>
+          <text class="hm-sub" x="208" y="139" text-anchor="end">App &amp; Uhr</text>
+          <text class="hm-name" x="208" y="246" text-anchor="end">Claude · ChatGPT</text>
+          <text class="hm-sub" x="208" y="265" text-anchor="end">MCP-Connector</text>
+          <text class="hm-name" x="208" y="326" text-anchor="end">Siri</text>
+          <text class="hm-sub" x="208" y="345" text-anchor="end">Apple Kurzbefehle</text>
+          <text class="hm-name" x="208" y="406" text-anchor="end">Alexa</text>
+          <text class="hm-sub" x="208" y="425" text-anchor="end">Alexa-Skill</text>
+
+          <!-- the functions -->
+          <circle class="hm-st" cx="420" cy="164" r="8"/>
+          <circle class="hm-st" cx="420" cy="250" r="8"/>
+          <circle class="hm-st" cx="420" cy="330" r="8"/>
+          <circle class="hm-st" cx="420" cy="410" r="8"/>
+          <text class="hm-code" x="420" y="145" text-anchor="middle">/api/favorites</text>
+          <text class="hm-code" x="420" y="231" text-anchor="middle">/api/mcp</text>
+          <text class="hm-code" x="420" y="311" text-anchor="middle">/api/say</text>
+          <text class="hm-code" x="420" y="391" text-anchor="middle">/api/alexa</text>
+
+          <!-- the shared core -->
+          <rect class="hm-ix" x="629" y="239" width="22" height="182" rx="11"/>
+          <circle class="hm-jn" cx="640" cy="164" r="6"/>
+          <text class="hm-code hm-code--b" x="640" y="446" text-anchor="middle">src/transit</text>
+          <text class="hm-sub" x="640" y="464" text-anchor="middle">ein TypeScript-Kern</text>
+
+          <!-- storage -->
+          <circle class="hm-st" cx="860" cy="164" r="9"/>
+          <text class="hm-name hm-name--s" x="860" y="196" text-anchor="middle">Upstash Redis</text>
+          <text class="hm-sub" x="860" y="214" text-anchor="middle">Haltestellen per Code, Aufrufzähler</text>
+
+          <!-- the timetables -->
+          <rect class="hm-ix" x="949" y="73" width="22" height="280" rx="11"/>
+          <text class="hm-name" x="990" y="110">Transitous</text>
+          <text class="hm-sub" x="990" y="129">MOTIS · Leipzig zuerst</text>
+          <text class="hm-name" x="990" y="206">DB HAFAS</text>
+          <text class="hm-sub" x="990" y="225">Leipzig, Ersatz</text>
+          <text class="hm-name" x="990" y="302">BVG HAFAS</text>
+          <text class="hm-sub" x="990" y="321">Berlin zuerst</text>
+        </svg>
+
+        <svg class="how-map__svg how-map__svg--tall" viewBox="0 0 360 660" role="img" aria-labelledby="how-map-desc">
+          <rect class="hm-zone" x="60" y="112" width="290" height="312" rx="20"/>
+          <text class="hm-zone__t" x="76" y="392">VERCEL</text>
+          <text class="hm-zone__s" x="76" y="408">7 Funktionen</text>
+
+          <g class="hm-ln" data-ln="app" style="--c:#ffd400">
+            <path id="hm-q-app" d="M40 66V600"/>
+            <text class="hm-note" transform="rotate(-90 24 330)" x="24" y="334" text-anchor="middle">direkt vom Handy, kein Server dazwischen</text>
+          </g>
+          <g class="hm-ln hm-ln--dash" data-ln="sync" style="--c:#a7a9b0"><path d="M330 271V338"/></g>
+          <g class="hm-ln" data-ln="mcp" style="--c:#e8845f"><path id="hm-q-mcp" d="M136 66V260L220 344V600"/></g>
+          <g class="hm-ln" data-ln="siri" style="--c:#9d8cff"><path id="hm-q-siri" d="M232 66V600"/></g>
+          <g class="hm-ln" data-ln="alexa" style="--c:#00caff"><path id="hm-q-alexa" d="M320 66V260H308L244 324V600"/></g>
+
+          <g class="hm-trams" aria-hidden="true">
+            <circle r="4.5" data-ln="app"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#hm-q-app"/></animateMotion></circle>
+            <circle r="4.5" data-ln="mcp"><animateMotion dur="7s" begin="1.2s" repeatCount="indefinite"><mpath href="#hm-q-mcp"/></animateMotion></circle>
+            <circle r="4.5" data-ln="siri"><animateMotion dur="6.5s" begin="2.6s" repeatCount="indefinite"><mpath href="#hm-q-siri"/></animateMotion></circle>
+            <circle r="4.5" data-ln="alexa"><animateMotion dur="7.5s" begin=".6s" repeatCount="indefinite"><mpath href="#hm-q-alexa"/></animateMotion></circle>
+          </g>
+
+          <g class="hm-badge" data-ln="app" style="--c:#ffd400"><rect x="20" y="82" width="40" height="20" rx="5"/><text x="40" y="96">App</text></g>
+          <g class="hm-badge" data-ln="mcp" style="--c:#e8845f"><rect x="116" y="82" width="40" height="20" rx="5"/><text x="136" y="96">MCP</text></g>
+          <g class="hm-badge" data-ln="siri" style="--c:#9d8cff"><rect x="212" y="82" width="40" height="20" rx="5"/><text x="232" y="96">Siri</text></g>
+          <g class="hm-badge" data-ln="alexa" style="--c:#00caff"><rect x="296" y="82" width="48" height="20" rx="5"/><text x="320" y="96">Alexa</text></g>
+
+          <circle class="hm-st" cx="40" cy="58" r="8"/>
+          <circle class="hm-st" cx="136" cy="58" r="8"/>
+          <circle class="hm-st" cx="232" cy="58" r="8"/>
+          <circle class="hm-st" cx="320" cy="58" r="8"/>
+          <text class="hm-name hm-name--s" x="40" y="20" text-anchor="middle">Handy</text>
+          <text class="hm-sub" x="40" y="36" text-anchor="middle">&amp; Uhr</text>
+          <text class="hm-name hm-name--s" x="136" y="20" text-anchor="middle">Claude</text>
+          <text class="hm-sub" x="136" y="36" text-anchor="middle">&amp; ChatGPT</text>
+          <text class="hm-name hm-name--s" x="232" y="20" text-anchor="middle">Siri</text>
+          <text class="hm-sub" x="232" y="36" text-anchor="middle">Kurzbefehle</text>
+          <text class="hm-name hm-name--s" x="320" y="20" text-anchor="middle">Alexa</text>
+          <text class="hm-sub" x="320" y="36" text-anchor="middle">Skill</text>
+
+          <circle class="hm-st" cx="136" cy="168" r="7"/>
+          <circle class="hm-st" cx="232" cy="168" r="7"/>
+          <circle class="hm-st" cx="320" cy="168" r="7"/>
+          <text class="hm-code" x="126" y="193" text-anchor="end">/api/mcp</text>
+          <text class="hm-code" x="222" y="193" text-anchor="end">/api/say</text>
+          <text class="hm-code" x="310" y="193" text-anchor="end">/api/alexa</text>
+
+          <rect class="hm-ix" x="125" y="249" width="216" height="22" rx="11"/>
+          <text class="hm-in" x="233" y="264" text-anchor="middle">src/transit · gemeinsamer Kern</text>
+
+          <circle class="hm-st" cx="330" cy="346" r="8"/>
+          <text class="hm-name hm-name--s" x="352" y="374" text-anchor="end">Redis</text>
+          <text class="hm-sub" x="352" y="390" text-anchor="end">Haltestellen per Code</text>
+
+          <rect class="hm-ix" x="29" y="589" width="226" height="22" rx="11"/>
+          <text class="hm-in" x="142" y="604" text-anchor="middle">öffentliche Fahrpläne · keine API-Keys</text>
+          <text class="hm-sub" x="142" y="634" text-anchor="middle">Transitous · DB HAFAS · BVG HAFAS</text>
+        </svg>
+
+        <p class="sr-only" id="how-map-desc">Architekturkarte. Dein Handy fragt die öffentlichen Fahrpläne (Transitous, DB HAFAS, BVG HAFAS) direkt, ohne Server dazwischen. Claude und ChatGPT erreichen eine Serverless-Funktion unter /api/mcp, Siri erreicht /api/say und Alexa /api/alexa. Alle drei laufen auf Vercel, teilen sich einen TypeScript-Kern mit der App und holen ihre Daten aus denselben öffentlichen Fahrplänen. Gespeicherte Haltestellen werden über /api/favorites unter einem zufälligen Code in Upstash Redis synchronisiert.</p>
+
+        <figcaption class="how-map__key">
+          <span class="how-map__hint mono">Folge einer Linie</span>
+          <span class="how-map__btns" role="group" aria-label="Eine Linie auf der Karte hervorheben">
+            <button type="button" class="how-chip" style="--c:#ffd400" data-ln-btn="app" aria-pressed="false">App</button>
+            <button type="button" class="how-chip" style="--c:#e8845f" data-ln-btn="mcp" aria-pressed="false">MCP</button>
+            <button type="button" class="how-chip" style="--c:#9d8cff" data-ln-btn="siri" aria-pressed="false">Siri</button>
+            <button type="button" class="how-chip" style="--c:#00caff" data-ln-btn="alexa" aria-pressed="false">Alexa</button>
+            <button type="button" class="how-chip" style="--c:#a7a9b0" data-ln-btn="sync" aria-pressed="false">Sync</button>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- The five parts of the stack, one card each, scrolled sideways -->
+    <div class="wrap how__head">
+      <p class="how__count mono"><span data-how-n>01</span> / 05 &middot; Fünf Teile des Stacks</p>
+      <div class="integr__nav">
+        <span class="integr__hint mono">Wischen für mehr &rarr;</span>
+        <button type="button" class="integr__btn" data-how-prev aria-label="Vorheriger Teil">&larr;</button>
+        <button type="button" class="integr__btn" data-how-next aria-label="Nächster Teil">&rarr;</button>
+      </div>
+    </div>
+    <div class="how__track" data-how-track tabindex="0" aria-label="So funktioniert’s, fünf Karten, seitlich scrollen">
+
+      <!-- 01 Fetch -->
+      <article class="how-step" data-how-step>
+        <div class="how-step__copy">
+          <p class="how-step__n mono"><b class="how-chip how-chip--tag" style="--c:#ffd400">App</b>01 &middot; Abrufen</p>
+          <h3 class="h-md">Dein Handy fragt den Fahrplan direkt.</h3>
+          <p>Öffne nextTram, und das Handy selbst holt die Live-Abfahrten von öffentlichen Fahrplan-APIs. Kein Server von uns sitzt dazwischen, und es braucht keinen API-Key. Beide Haltestellen werden gleichzeitig abgefragt, und wenn eine Quelle ausfällt oder nichts liefert, antwortet die nächste.</p>
+          <ul class="how-facts mono">
+            <li>0 API-Keys</li><li>2 Haltestellen parallel</li><li>2 Quellen pro Stadt</li><li>Aktualisiert alle 60&nbsp;s</li>
+          </ul>
+        </div>
+        <div class="how-step__vis">
+          <div class="how-panel how-net" aria-hidden="true">
+            <div class="how-panel__bar mono"><span class="how-panel__dots"><i></i><i></i><i></i></span><span>dein Handy &middot; Netzwerk</span><span class="how-panel__meta" data-clock>18:07</span></div>
+            <ol class="how-net__rows">
+              <li class="how-net__row"><span class="how-net__verb mono">GET</span><span class="how-net__url mono">api.transitous.org<b>/api/v1/plan</b></span><span class="how-net__what">Edlichstraße &rarr; Hbf</span><span class="how-net__bar"><i></i></span><span class="how-net__st mono">200</span></li>
+              <li class="how-net__row"><span class="how-net__verb mono">GET</span><span class="how-net__url mono">api.transitous.org<b>/api/v1/plan</b></span><span class="how-net__what">Torgauer Platz &rarr; Hbf</span><span class="how-net__bar"><i></i></span><span class="how-net__st mono">200</span></li>
+              <li class="how-net__row is-standby"><span class="how-net__verb mono">GET</span><span class="how-net__url mono">v6.db.transport.rest<b>/journeys</b></span><span class="how-net__what">Ersatz, falls Transitous ausfällt</span><span class="how-net__bar"><i></i></span><span class="how-net__st mono">bereit</span></li>
+            </ol>
+            <div class="how-net__out"><span class="mono">Zusammengeführt, mit Verspätung und Fußweg</span><span class="how-net__ans"><b class="badge" data-line="3">3</b> Torgauer Platz <em>Los in 2 Min.</em></span></div>
+          </div>
+          <figure class="how-code">
+            <figcaption class="mono"><a href="https://github.com/mateusmorgado/next-tram/blob/main/src/transit/route.ts" target="_blank" rel="noopener">src/transit/route.ts</a></figcaption>
+<pre><code><span class="tk-c">// Fetch every option in parallel.</span>
+<span class="tk-k">const</span> settled = <span class="tk-k">await</span> Promise.<span class="tk-f">allSettled</span>(
+  options.<span class="tk-f">map</span>((o) =&gt;
+    client.<span class="tk-f">connections</span>(route.city, o.from, o.to, filter, &hellip;)),
+);</code></pre>
+          </figure>
+          <p class="sr-only">Beispiel: Zwei Anfragen an Transitous laufen gleichzeitig, eine pro Haltestelle, mit DB HAFAS als Ersatz in Bereitschaft. Die zusammengeführte Antwort: Bahn 3 ab Torgauer Platz, los in 2 Minuten.</p>
+        </div>
+      </article>
+
+      <!-- 02 No user database -->
+      <article class="how-step" data-how-step>
+        <div class="how-step__copy">
+          <p class="how-step__n mono"><b class="how-chip how-chip--tag" style="--c:#a7a9b0">Sync</b>02 &middot; Keine Nutzerdatenbank</p>
+          <h3 class="h-md">Keine Konten. Deine Haltestellen bleiben auf deinem Handy.</h3>
+          <p>Routen, Gehzeiten und Einstellungen liegen im Browserspeicher auf deinem Gerät, du musst dich also nirgends registrieren. Erst wenn du einen Assistenten verbindest, kopiert die App deine Haltestellen online, unter einem zufälligen 12-stelligen Code statt eines Namens oder einer E-Mail-Adresse.</p>
+          <ul class="how-facts mono">
+            <li>0 Konten</li><li>Zufälliger 12-stelliger Code</li><li>Nach einem Jahr ohne Nutzung gelöscht</li><li>Alexa: ein Hash, nie die ID</li>
+          </ul>
+        </div>
+        <div class="how-step__vis">
+          <div class="how-panel how-store">
+            <div class="how-store__col">
+              <p class="how-store__k mono">Auf deinem Handy</p>
+              <p class="how-store__where mono">localStorage &ldquo;nexttram:v1&rdquo;</p>
+              <ul class="how-store__list">
+                <li>Routen und Favoriten</li><li>Gehzeit pro Haltestelle</li><li>Bereits gesuchte Haltestellen-IDs</li><li>Design und Einstellungen</li>
+              </ul>
+            </div>
+            <div class="how-store__col how-store__col--cloud">
+              <p class="how-store__k mono">Online, nur mit Assistent</p>
+              <p class="how-store__where mono">Upstash Redis</p>
+<pre class="how-store__kv"><code><span class="tk-k">SET</span> favorites:<span class="tk-f">k7qm2xrdp9vt</span>
+{ <span class="tk-s">"routes"</span>: [{ <span class="tk-s">"id"</span>: <span class="tk-s">"lej-hbf"</span>, <span class="tk-s">"label"</span>: <span class="tk-s">"Hbf"</span>, <span class="tk-s">"city"</span>: <span class="tk-s">"leipzig"</span>,
+    <span class="tk-s">"stops"</span>: [{ <span class="tk-s">"stop"</span>: { <span class="tk-s">"name"</span>: <span class="tk-s">"Edlichstraße"</span>, &hellip; }, <span class="tk-s">"walk"</span>: 2 },
+              { <span class="tk-s">"stop"</span>: { <span class="tk-s">"name"</span>: <span class="tk-s">"Torgauer Platz"</span>, &hellip; }, <span class="tk-s">"walk"</span>: 4 }],
+    <span class="tk-s">"dest"</span>: { <span class="tk-s">"name"</span>: <span class="tk-s">"Hauptbahnhof"</span>, &hellip; } }],
+  <span class="tk-s">"updatedAt"</span>: <span class="tk-s">"2026-11-20T17:07:00.000Z"</span> }
+<span class="tk-k">EX</span> 31536000</code></pre>
+            </div>
+            <div class="how-store__never">
+              <span class="mono">Nie gespeichert</span>
+              <ul><li>Name</li><li>E-Mail</li><li>Passwort</li><li>Konto</li></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 Serverless, with the live numbers -->
+      <article class="how-step" data-how-step>
+        <div class="how-step__copy">
+          <p class="how-step__n mono"><b class="how-chip how-chip--tag how-chip--vercel">Vercel</b>03 &middot; Serverless</p>
+          <h3 class="h-md">Sieben kleine Funktionen. Ein gemeinsamer Kern.</h3>
+          <p>Claude, Siri und Alexa können keine App ausführen, also bekommt jeder eine kleine Serverless-Funktion auf Vercel. Jede davon nutzt denselben TypeScript-Kern wie die App, also folgt eine gesprochene Antwort genau denselben Regeln wie der Bildschirm. Es gibt keine Server, die laufen müssen, und keine Sessions: Jede Anfrage wird für sich beantwortet.</p>
+          <ul class="how-facts mono">
+            <li>7 Funktionen</li><li>1 TypeScript-Kern</li><li>Zustandslos</li><li>Push auf main = live</li>
+          </ul>
+        </div>
+        <div class="how-step__vis">
+          <div class="how-board" data-how-stats data-state="loading">
+            <div class="how-board__head mono"><span><i class="how-live" aria-hidden="true"></i>app.nexttram.morgado.tech</span><span>Aufrufe &middot; letzte 30 Tage</span></div>
+            <ul class="how-board__rows">
+              <li><code class="mono">/api/mcp</code><span>Claude &middot; ChatGPT</span><b class="dot" data-stat="nexttram-mcp">&ndash;</b></li>
+              <li><code class="mono">/api/say</code><span>Siri</span><b class="dot" data-stat="nexttram-say">&ndash;</b></li>
+              <li><code class="mono">/api/alexa</code><span>Alexa</span><b class="dot" data-stat="nexttram-alexa">&ndash;</b></li>
+            </ul>
+            <div class="how-board__total">
+              <span class="mono">Alle Assistenten</span>
+              <span class="how-spark" data-spark aria-hidden="true"></span>
+              <b class="dot" data-stat="total">&ndash;</b>
+            </div>
+            <p class="how-board__more mono">Außerdem in Betrieb: /api/favorites &middot; /api/alexa-link &middot; /api/stats &middot; /.well-known</p>
+          </div>
+          <p class="how-note" data-stats-note>Live von <a class="mono" href="https://app.nexttram.morgado.tech/api/stats" target="_blank" rel="noopener">/api/stats</a>: ein Redis-Zähler pro Funktion und Tag, ohne Codes und ohne Nutzerdaten. Ohne JavaScript bleiben die Zahlen leer.</p>
+        </div>
+      </article>
+
+      <!-- 04 Claude Code over MCP -->
+      <article class="how-step" data-how-step>
+        <div class="how-step__copy">
+          <p class="how-step__n mono"><b class="how-chip how-chip--tag" style="--c:#e8845f">MCP</b>04 &middot; Claude Code</p>
+          <h3 class="h-md">Claude Code ruft es als Tool auf.</h3>
+          <p>nextTram ist auch ein MCP-Server, über das offene Protokoll rufen KI-Assistenten Tools auf. Ein Link fügt es zu Claude Code, Claude oder ChatGPT hinzu, und aus &bdquo;wann kommt meine Bahn?&ldquo; wird ein Tool-Aufruf an <code class="mono">/api/mcp</code>. Es gibt keine Anmeldung: Der persönliche Code im Link ist der einzige Schlüssel.</p>
+          <ul class="how-facts mono">
+            <li>MCP über HTTP</li><li>Zustandsloses JSON-RPC</li><li>3 Tools</li><li>Kein OAuth</li>
+          </ul>
+        </div>
+        <div class="how-step__vis">
+          <div class="how-panel how-term" data-how-term>
+            <div class="how-panel__bar mono"><span class="how-panel__dots"><i></i><i></i><i></i></span><span>&#10043; Claude Code</span><span class="how-panel__meta">Beispiel-Abfahrten</span></div>
+            <div class="how-term__body mono">
+              <p class="how-term__cmd"><span class="tk-c">$</span> claude mcp add --transport http nexttram https://app.nexttram.morgado.tech/api/mcp/&lt;code&gt;</p>
+              <p class="how-term__ask"><span class="how-term__gt">&gt;</span> <span class="sr-only">wann muss ich zur Bahn los?</span><span aria-hidden="true" data-term-type>wann muss ich zur Bahn los?</span></p>
+              <div class="how-term__rest" data-term-rest>
+                <p class="how-term__tool"><span class="how-term__dot">&#9210;</span> <b>nexttram</b> &middot; get_next_tram <span class="tk-c">(MCP)</span></p>
+                <p class="how-term__res"><span class="tk-c">&#9151;</span> Geh in 2 Minuten los, Bahn 3 ab Torgauer Platz. Oder in 8 Minuten, Bahn 7 ab Edlichstraße.</p>
+                <p class="how-term__say"><span class="how-term__dot how-term__dot--w">&#9210;</span> Geh in 2 Minuten los: Bahn 3 ab Torgauer Platz.</p>
+              </div>
+            </div>
+          </div>
+          <figure class="how-code">
+            <figcaption class="mono">Auf der Leitung</figcaption>
+<pre><code><span class="tk-k">POST</span> /api/mcp/<span class="tk-f">k7qm2xrdp9vt</span>
+{ <span class="tk-s">"jsonrpc"</span>: <span class="tk-s">"2.0"</span>, <span class="tk-s">"id"</span>: 3, <span class="tk-s">"method"</span>: <span class="tk-s">"tools/call"</span>,
+  <span class="tk-s">"params"</span>: { <span class="tk-s">"name"</span>: <span class="tk-s">"get_next_tram"</span>, <span class="tk-s">"arguments"</span>: {} } }</code></pre>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 05 Siri -->
+      <article class="how-step" data-how-step>
+        <div class="how-step__copy">
+          <p class="how-step__n mono"><b class="how-chip how-chip--tag" style="--c:#9d8cff">Siri</b>05 &middot; Siri</p>
+          <h3 class="h-md">Siri braucht nur eine URL.</h3>
+          <p>Es gibt keine iPhone-App zu installieren. Apples eigene Kurzbefehle-App ruft eine URL ab und liest die Antwort vor. Der Endpunkt antwortet in reinem Text, in der Sprache des iPhones, mit demselben Satz, den Alexa spricht, also funktioniert es auf dem iPhone, der Apple Watch und in CarPlay.</p>
+          <ul class="how-facts mono">
+            <li>1 GET-Anfrage</li><li>text/plain</li><li>English &middot; Deutsch &middot; Português</li>
+          </ul>
+        </div>
+        <div class="how-step__vis">
+          <div class="how-panel how-sc">
+            <p class="how-sc__name">Wann kommt die nächste Bahn</p>
+            <ol class="how-sc__steps">
+              <li><span class="how-sc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Inhalte von URL abrufen</span><code class="how-sc__pill mono">app.nexttram.morgado.tech/api/say?code=&hellip;</code></li>
+              <li><span class="how-sc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span>Text sprechen</span><code class="how-sc__pill how-sc__pill--var mono">Inhalte von URL</code></li>
+            </ol>
+          </div>
+          <figure class="how-code">
+            <figcaption class="mono">Auf der Leitung</figcaption>
+<pre><code><span class="tk-k">GET</span> /api/say?code=<span class="tk-f">k7qm2xrdp9vt</span>
+Accept-Language: de-DE
+
+<span class="tk-k">200 OK</span>
+Content-Type: text/plain; charset=utf-8
+
+<span class="tk-s">Geh in 2 Minuten los, Bahn 3 ab Torgauer Platz. Oder in 8 Minuten, Bahn 7 ab Edlichstraße.</span></code></pre>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+    <div class="wrap how__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="wrap">
+      <!-- How it is built -->
+      <div class="how-proof">
+        <div class="how-proof__text">
+          <h3 class="h-md">Mit Claude Code gebaut, ausgeliefert wie von einem&nbsp;Team.</h3>
+          <p>nextTram entstand in Claude-Code-Sessions, ein kleiner Pull Request nach dem anderen. Jeder Push lässt Typprüfung, Unit-Tests und einen Build in GitHub Actions laufen, und jeder Pull Request bekommt eine eigene Vercel-Vorschau, bevor er live geht.</p>
+          <a class="how-proof__link mono" href="https://github.com/mateusmorgado/next-tram" target="_blank" rel="noopener">Den Code auf GitHub lesen &nearr;</a>
+        </div>
+        <ul class="how-proof__stats">
+          <li><b class="num">75</b><span>Unit-Tests bei jedem Push, ohne Netzwerk</span></li>
+          <li><b class="num">43</b><span>Pull Requests in den ersten 9&nbsp;Tagen</span></li>
+          <li><b class="num">7</b><span>Serverless-Funktionen, ein gemeinsamer TypeScript-Kern</span></li>
+          <li><b class="num">0</b><span>API-Keys für Fahrplandaten</span></li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 FILM: run mode (the phone's green screen is a real screenshot of the app in Run) ============ -->
+  <section class="film film--clear" id="run" data-film>
+    <div class="film__frame" data-film-frame>
+      <video muted playsinline loop preload="none" poster="assets/video/runmode-poster.jpg" data-src="assets/video/runmode" data-lazy aria-label="Er schaut auf nextTram, sieht „Jetzt rennen“, schnappt seine Tasche, rennt los und erwischt die Bahn, gerade als die Türen schließen."></video>
+      <div class="film-tone" aria-hidden="true"></div><div class="fine-grain" aria-hidden="true"></div>
+    </div>
+    <div class="film__caption wrap">
+      <p class="label label--light">(03) Rennmodus</p>
+      <h2 class="h-xl">Es eilt?</h2>
+      <p class="body-lg">nextTram zeigt dir auch die Bahnen, die gleich an deiner Haltestelle abfahren. Renn los, dann schaffst du’s.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04-06: pinned, scrolled sideways on wide screens (main.js); stacked on phones ============ -->
+  <div class="hs" data-hs>
+  <div class="hs__track" data-hs-track>
+  <!-- 04 WALK -->
+  <section class="walk" id="walk" data-walk-section>
+    <div class="wrap grid12 walk__inner">
+      <div class="walk__text">
+        <p class="label">(04) Dein Tempo</p>
+        <h2 class="h-lg">Niemand kennt deinen Weg so gut wie du.</h2>
+        <p class="body-lg">Google Maps schickt dich zur Haustür hinaus und einmal um den Block, im Durchschnittstempo. Deinen Hinterausgang kennt es nicht. In nextTram stellst du deine eigene Gehzeit ein oder stoppst einen echten Weg, und &bdquo;Los in&ldquo; richtet sich danach.</p>
+      </div>
+      <div class="appdemo walk__demo" role="img" aria-label="Eine 3D-Karte der Nachbarschaft: Die Route der Karten-App führt zur Haustür hinaus und um den Block, 5 Minuten. Deine Abkürzung durch den Hinterausgang dauert 3, und „Los in“ richtet sich nach deinem Weg.">
+        <div class="in-stage" data-step="walk" data-demo="walk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PROBLEM: the app's own race animation -->
+  <section class="problem" id="problem">
+    <div class="wrap grid12 problem__inner">
+      <div class="problem__text">
+        <p class="label">(05) Das Problem</p>
+        <h2 class="h-lg">Andere Apps lassen dich warten.</h2>
+        <p class="body-lg">Eine typische ÖPNV-App lässt sich Zeit: Startbildschirm, Angebote, Suchformular, Ladekreisel, und dann eine Liste, aus der du dir alles selbst zusammenrechnen musst. nextTram lädt nur, was du brauchst, und rechnet Verspätungen und deinen Weg schon mit ein. Eine Antwort, sofort.</p>
+      </div>
+      <div class="appdemo problem__demo" role="img" aria-label="Im Vergleich: Eine typische ÖPNV-App braucht 7 Tipps und etwa 18 Sekunden zum Laden, Suchen und Auflisten, nextTram zeigt nach 1 Sekunde und ohne einen Tipp, wann du losmusst.">
+        <div class="in-stage" data-step="fast" data-demo="fast"></div>
+        <div class="taps" data-taps aria-hidden="true">
+          <div class="taps__col taps__col--slow"><small>Typische ÖPNV-App</small><b>7</b><em>Tipps</em><span>0:18 bis zur Antwort</span></div>
+          <div class="taps__col taps__col--us"><small>nextTram</small><b>0</b><em>Tipps</em><span>0:01 bis zur Antwort</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 DELAYS -->
+  <section class="late" id="late">
+    <div class="wrap">
+      <p class="label">(06) Verspätungen</p>
+      <h2 class="h-xl late__title">Verspätet? Schon eingerechnet.</h2>
+      <div class="eq" data-eq role="img" aria-label="Statt 18:13 plus 4 Minuten Verspätung minus 4 Minuten Fußweg auszurechnen, hörst du: los in 2 Minuten">
+        <div class="eq__old mono" aria-hidden="true"><span>18:13</span><span class="eq__delay">+4</span><span>&minus;&nbsp;4&nbsp;Weg</span><span>=&nbsp;?</span></div>
+        <div class="eq__new" aria-hidden="true"><span class="mono">Du hörst</span><b>Los in 2 Min.</b></div>
+      </div>
+      <div class="late__foot">
+        <p class="body-lg">Schluss mit Kopfrechnen in der LVB- oder BVG-App. Verspätungen stecken schon im Countdown, und die Pünktlichkeit kommt als ein einfaches Wort.</p>
+        <ul class="punctual"><li class="p-early">früh</li><li class="p-ok">pünktlich</li><li class="p-late">spät</li><li class="p-late2">+spät</li><li class="p-late3">++spät</li></ul>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <!-- ============ BANNER: not only trams ============ -->
+  <aside class="modes" aria-labelledby="modes-title">
+    <div class="wrap modes__inner">
+      <div class="modes__copy">
+        <p class="label">Nicht nur Straßenbahnen</p>
+        <h2 class="modes__title" id="modes-title">Auch Busse, S&#8209;Bahn, U&#8209;Bahn, Regionalzüge und Fähren.</h2>
+        <p class="modes__lede">Der ganze Nahverkehr in Leipzig und Berlin. Wähl beim Einrichten deiner Haltestellen: Straßenbahn, Straßenbahn &amp; Bus oder alles.</p>
+      </div>
+      <ul class="modes__badges" aria-hidden="true">
+        <li style="--m:#D7262F">Tram</li><li style="--m:#7B3FA0">Bus</li><li style="--m:#188744">S</li><li style="--m:#1D5FB4">U</li><li style="--m:#5B6170">RE</li><li style="--m:#1D7FB4">F</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ============ 07 PRIVACY ============ -->
+  <section class="nos" id="private">
+    <div class="wrap">
+      <p class="label">(07) Privat von Grund auf</p>
+      <p class="nos__line"><span class="nos__no">Kein</span> <span class="nos__words" data-nos aria-hidden="true"><span class="is-on">Login.</span><span>Datenspeicher.</span><span>Konto.</span></span><span class="sr-only">Login, kein Datenspeicher, kein Konto.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ CTA over photo ============ -->
+  <section class="cta" id="get">
+    <picture>
+      <source type="image/webp" srcset="assets/img/photo/leipzig-dusk-1200.webp 1200w, assets/img/photo/leipzig-dusk-2400.webp 2400w" sizes="(orientation: portrait) 230vh, 100vw">
+      <img data-parallax src="assets/img/photo/leipzig-dusk-1200.jpg" srcset="assets/img/photo/leipzig-dusk-1200.jpg 1200w, assets/img/photo/leipzig-dusk-2400.jpg 2400w" sizes="(orientation: portrait) 230vh, 100vw" alt="Eine gelb-blaue LVB-Straßenbahn überquert in der Dämmerung eine Leipziger Straße" loading="lazy">
+    </picture>
+    <div class="cta__inner wrap">
+      <p class="label label--light">Kostenlos &middot; Leipzig &amp; Berlin</p>
+      <h2 class="cta__title">Nicht nachschauen. <span class="serif">Einfach fragen.</span></h2>
+      <div class="cta__btns">
+        <a class="btn btn--primary" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener" data-magnetic><span>nextTram öffnen</span><span aria-hidden="true">&rarr;</span></a>
+        <div class="cta__more">
+          <a class="btn btn--ghost" href="#assistants"><span>Frag deinen Assistenten</span></a>
+          <a class="btn btn--ghost" href="https://github.com/mateusmorgado/next-tram" target="_blank" rel="noopener"><span>Zum Code</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <p>nextTram. Live-Abfahrten für Leipzig (LVB / MDV) und Berlin (BVG / VBB). Keine Verbindung zu LVB oder BVG.</p>
+    <p class="mono foot__links"><span>Gebaut von <a href="https://morgado.tech/">Mateus Morgado</a></span><span aria-hidden="true"> · </span><button class="foot__making" type="button" data-making-open aria-haspopup="dialog">Wie es entstand <span aria-hidden="true">&rarr;</span></button><span aria-hidden="true"> · </span><a href="#top">Nach oben &uarr;</a></p>
+  </div>
+  <p class="foot__word" aria-hidden="true"><span class="word--trams">nextTram<span class="tram tram--lvb">nextTram</span><span class="tram tram--bvg">nextTram</span></span></p>
+</footer>
+
+<!-- ============ The making of (popup) ============
+     Numbers come from this repo's GitHub history; update them when the site changes.
+     Hours are an estimate from commit times (work sessions), so they carry a "≈". -->
+<dialog class="making" id="making" aria-labelledby="making-label" data-lenis-prevent>
+  <div class="making__card">
+    <header class="making__head">
+      <p class="label" id="making-label">Wie es entstand</p>
+      <button class="making__close" type="button" data-making-close aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="making__switch" role="tablist" aria-label="Welche Geschichte">
+      <button type="button" role="tab" id="making-tab-site" aria-controls="making-site" aria-selected="true" data-making-tab="site">Diese Website</button>
+      <button type="button" role="tab" id="making-tab-app" aria-controls="making-app" aria-selected="false" tabindex="-1" data-making-tab="app">Die App</button>
+    </div>
+
+    <!-- This website: github.com/mateusmorgado/next-tram-website -->
+    <section class="making__panel" id="making-site" role="tabpanel" aria-labelledby="making-tab-site">
+      <h2 class="making__title">Sechs Tage, ein Chat.</h2>
+      <p class="making__lede">Diese Website entstand im Chat: <strong>Mateus</strong> hat gesteuert, <strong>Claude Code</strong> hat den Code geschrieben. Jede Änderung lief über GitHub, die Zahlen unten kommen also direkt aus dem Repository.</p>
+      <dl class="making__stats">
+        <div><dt>Commits</dt><dd class="mono" data-to="54">54</dd></div>
+        <div><dt>Gemergte Pull Requests</dt><dd class="mono" data-to="15">15</dd></div>
+        <div><dt>Arbeitstage</dt><dd class="mono" data-to="6">6</dd></div>
+        <div><dt>Arbeitsstunden</dt><dd class="mono" data-to="18" data-pre="≈ ">≈ 18</dd></div>
+        <div><dt>Zeilen HTML, CSS und JS</dt><dd class="mono" data-to="2240">2.240</dd></div>
+        <div><dt>KI-Filme</dt><dd class="mono" data-to="3">3</dd></div>
+      </dl>
+      <ol class="making__log">
+        <li><time class="mono" datetime="2026-11-11">11. Nov.</time><p><b>Erste Version.</b> Eine schlichte Präsentation, dann verworfen: „Es soll aussehen, als hätte es eine riesige New Yorker Agentur gemacht.“ Noch am selben Tag ein dunkles Redesign.</p></li>
+        <li><time class="mono" datetime="2026-11-12">12. Nov.</time><p><b>Der Look der App.</b> Ihre Farben, Schrift und Linienfarben, die drei Filme zu einem 15-Sekunden-Hero geschnitten, und ein neuer Name: nextTram.</p></li>
+        <li><time class="mono" datetime="2026-11-14">14. Nov.</time><p><b>Alexa startet.</b> Ein Launch-Bereich und ein Abzeichen im Hero.</p></li>
+        <li><time class="mono" datetime="2026-11-20">20. Nov.</time><p><b>Der große Umbau.</b> 14 Pull Requests an einem Tag: Bahnen, die durchs Logo fahren, Claude, ChatGPT, Siri und Alexa, „So funktioniert’s“ mit Live-Aufrufzahlen, der Rennmodus und eine Live-Anzeigetafel.</p></li>
+        <li><time class="mono" datetime="2026-11-21">21. Nov.</time><p><b>Dieses Popup.</b></p></li>
+      </ol>
+      <p class="making__foot">Werkzeuge: Claude Code für den Code, Gemini Veo für die Filme. Reines HTML, CSS und JavaScript, ohne Build-Schritt. <a href="https://github.com/mateusmorgado/next-tram-website" target="_blank" rel="noopener">Zum Repository ↗</a></p>
+    </section>
+
+    <!-- The app: github.com/mateusmorgado/next-tram -->
+    <section class="making__panel" id="making-app" role="tabpanel" aria-labelledby="making-tab-app" hidden>
+      <h2 class="making__title">Neun Tage, von der Web-App zur Sprache.</h2>
+      <p class="making__lede">nextTram sagt dir, wann du zur Bahn losmusst. In neun Tagen wuchs es von einer Web-App zu einem Watchface, einer Android-App und Sprach-Skills: <strong>Mateus</strong> hat gesteuert, <strong>Claude Code</strong> hat den Code geschrieben. Die Zahlen kommen aus dem Repository der App.</p>
+      <dl class="making__stats">
+        <div><dt>Commits</dt><dd class="mono" data-to="131">131</dd></div>
+        <div><dt>Gemergte Pull Requests</dt><dd class="mono" data-to="40">40</dd></div>
+        <div><dt>Arbeitstage</dt><dd class="mono" data-to="9">9</dd></div>
+        <div><dt>Arbeitsstunden</dt><dd class="mono" data-to="48" data-pre="≈ ">≈ 48</dd></div>
+        <div><dt>Zeilen TypeScript, Kotlin und CSS</dt><dd class="mono" data-to="14372">14.372</dd></div>
+        <div><dt>Sprachen</dt><dd class="mono" data-to="3">3</dd></div>
+      </dl>
+      <ol class="making__log">
+        <li><time class="mono" datetime="2026-11-11">11. Nov.</time><p><b>Eine Web-App ohne Abhängigkeiten.</b> Live-Abfahrten, ein Countdown, der sagt, wann du losmusst, eine Ansicht für die Uhr und online synchronisierte Favoriten.</p></li>
+        <li><time class="mono" datetime="2026-11-12">12. Nov.</time><p><b>Alexa, der Heimweg und die LVB-Farben.</b> Ein öffentlicher Skill, eine Stoppuhr für deinen Fußweg, der schnellste Weg nach Hause und Linienfarben aus dem LVB-Liniennetzplan.</p></li>
+        <li><time class="mono" datetime="2026-11-13">13. Nov.</time><p><b>Siri und Claude.</b> Siri liest die nächste Bahn vor, der Claude-Connector bekommt eine Anleitung, und jeder Aufruf eines Assistenten wird öffentlich gezählt.</p></li>
+        <li><time class="mono" datetime="2026-11-15">15. Nov.</time><p><b>Alexa auf Portugiesisch</b> und eine Schritt-für-Schritt-Einrichtung für jeden Assistenten.</p></li>
+        <li><time class="mono" datetime="2026-11-17">17. Nov.</time><p><b>Ein größerer Umbau.</b> TypeScript, Deutsch und Portugiesisch, eine Einführung beim ersten Start und eine erste Android-App.</p></li>
+        <li><time class="mono" datetime="2026-11-19">19. Nov.</time><p><b>Mehr Orte.</b> Busse in Altenburg und Routen-Links zum Teilen.</p></li>
+        <li><time class="mono" datetime="2026-11-21">21. Nov.</time><p><b>Natives Android und Wear OS.</b> Ein Widget für den Startbildschirm, eine Live-Countdown-Benachrichtigung und eine Kachel für die Uhr.</p></li>
+      </ol>
+      <p class="making__foot">Werkzeuge: Claude Code für den Code. Eine TypeScript-Web-App auf Vercel, dazu Kotlin für Android und Wear OS. <a href="https://github.com/mateusmorgado/next-tram" target="_blank" rel="noopener">Zum Repository ↗</a></p>
+    </section>
+  </div>
+</dialog>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="main.js"></script>
+<script type="module" src="assets/app-demos/app-demos.js"></script>
+</body>
+</html>

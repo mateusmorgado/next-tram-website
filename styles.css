@@ -1092,3 +1092,11 @@ html.is-making-open { overflow: hidden; }
   input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea { cursor: text; }
   button:disabled { cursor: not-allowed; }
 }
+
+/* ---------- EN / DE switch in the nav (index.html is English, de.html German) ---------- */
+.nav__links .nav__lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(242, 242, 240, .18); border-radius: 999px; }
+.nav__links .nav__lang a { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .1em; color: var(--mute); transition: color .25s, background .25s; }
+.nav__links .nav__lang a::after { content: none; }
+.nav__links .nav__lang a:hover { color: var(--paper); }
+.nav__links .nav__lang a[aria-current] { background: var(--paper); color: var(--ink); }
+@media (max-width: 420px) { .nav__links .nav__lang a { padding: 5px 6px; letter-spacing: .04em; } }
