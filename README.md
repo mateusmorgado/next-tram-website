@@ -13,7 +13,7 @@ npx serve .        # or: python3 -m http.server
 | `index.html` | All sections |
 | `styles.css` | Design tokens at the top (one dark look, tram-yellow accent) |
 | `main.js` | Hero film reel, scroll choreography, live app + watch demo |
-| `assets/app-demos/` | The app's own "How it works" animations (the load race in (01), the 3D walk map in (07)), prebuilt from the app repo |
+| `assets/app-demos/` | The app's own "How it works" animations (the load race in (03), the 3D walk map in (02)), prebuilt from the app repo |
 | `assets/video/` | `ask`, `leave`, `run` films at 720p and 1080p, plus posters |
 | `assets/img/photo/` | Tram photos at 1200 and 2400 px, WebP and JPG |
 

@@ -501,7 +501,7 @@
     sync();
   }
 
-  /* ---------- (03) the message changes while the section is on screen ---------- */
+  /* ---------- (01) the message changes while the section is on screen ---------- */
   const says = $$('.says__item');
   if (says.length > 1 && !reduce) {
     const saysVis = seen($('[data-says]'));
@@ -574,13 +574,13 @@
         gsap.fromTo(f, { clipPath: inset }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 85%', end: 'center center', scrub: true } });
       });
 
-      // 04-06 on wide screens: the page pins and the three panels pass sideways, one after the other
+      // 02-04 on wide screens: the page pins and the three panels pass sideways, one after the other
       const hs = $('[data-hs]'), track = $('[data-hs-track]');
       let side = null;
       if (ctx.conditions.wide && hs && track) {
         doc.classList.add('hs-on');
         const dist = () => track.scrollWidth - innerWidth;
-        side = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } });
+        side = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 1, anticipatePin: 1, refreshPriority: 1 /* measured first: the sections below start after its pinned distance */, invalidateOnRefresh: true } });
       }
 
       // the delay sum collapses into one instruction (sideways inside the pinned run, else as it scrolls up)

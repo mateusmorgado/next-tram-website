@@ -5,8 +5,8 @@
 // Voice: informal "du", like the app's own German (github.com/mateusmorgado/next-tram, src/i18n/de.ts).
 export default [
   // ---------- head ----------
-  ['content="Ask your voice assistant when the next tram leaves. Live LVB and BVG departures, your stop, your direction, your walking pace. Phone and Wear OS."',
-   'content="Frag deinen Sprachassistenten, wann die nächste Bahn fährt. Live-Abfahrten von LVB und BVG, deine Haltestelle, deine Richtung, dein Gehtempo. Für Handy und Wear OS."'],
+  ['content="Know when to leave for your tram, or just ask your voice assistant. Live LVB and BVG departures, your stop, your direction, your walking pace. Phone and Wear OS."',
+   'content="Wisse, wann du zu deiner Bahn losmusst, oder frag einfach deinen Sprachassistenten. Live-Abfahrten von LVB und BVG, deine Haltestelle, deine Richtung, dein Gehtempo. Für Handy und Wear OS."'],
 
   // ---------- nav ----------
   ['aria-label="nextTram, back to top"', 'aria-label="nextTram, nach oben"'],
@@ -19,8 +19,8 @@ export default [
 
   // ---------- hero ----------
   ['<span class="word">Just</span> <span class="word serif">ask.</span>', '<span class="word">Frag</span> <span class="word serif">einfach.</span>'],
-  ['<strong>nextTram</strong> is the tram app that gives you the information you want: when the next tram leaves.',
-   '<strong>nextTram</strong> ist die Tram-App, die dir genau das sagt, was du wissen willst: wann die nächste Bahn fährt.'],
+  ['<strong>nextTram</strong> tells you when to leave for your tram. Delays and your walk are already counted.',
+   '<strong>nextTram</strong> sagt dir, wann du zu deiner Bahn losmusst. Verspätungen und dein Fußweg sind schon eingerechnet.'],
   ['<span>Learn more</span>', '<span>Mehr erfahren</span>'],
   ['<span>Open the app</span>', '<span>App öffnen</span>'],
 
@@ -36,7 +36,7 @@ export default [
   ['On a computer?<br>Scan with your phone.', 'Am Computer?<br>Scanne ihn mit dem Handy.'],
 
   // ---------- integrations ----------
-  ['<p class="label">AI integrations</p>', '<p class="label">KI-Assistenten</p>'],
+  ['<p class="label">(06) AI integrations</p>', '<p class="label">(06) KI-Assistenten</p>'],
   ['LVB and BVG don&rsquo;t talk to your assistant. <span class="hl">nextTram does.</span>', 'LVB und BVG reden nicht mit deinem Assistenten. <span class="hl">nextTram schon.</span>'],
   ['Ask the one you already use.', 'Frag den, den du schon nutzt.'],
   ['Swipe for more &rarr;', 'Wischen für mehr &rarr;'],
@@ -93,7 +93,7 @@ export default [
   ['Live demo &middot; phone and Wear OS watch &middot; sample departures', 'Live-Demo &middot; Handy und Wear OS &middot; Beispieldaten'],
 
   // ---------- 02 how it works ----------
-  ['<p class="label">(02) How it works</p>', '<p class="label">(02) So funktioniert’s</p>'],
+  ['<p class="label">(07) How it works</p>', '<p class="label">(07) So funktioniert’s</p>'],
   ['See how the app connects to your assistant, without a login.', 'So verbindet sich die App mit deinem Assistenten, ganz ohne Login.'],
   ['<span data-how-label>Show me how</span>', '<span data-how-label>Zeig mir, wie</span>'],
   ['nextTram keeps no copy of the timetable and no database of its users. Your phone reads the public timetables itself, and seven small serverless functions on Vercel step in only for the assistants that can&rsquo;t run an app. That&rsquo;s the whole stack, with live numbers from production.',
@@ -201,12 +201,12 @@ export default [
   // ---------- 03 run mode ----------
   ['aria-label="He checks nextTram, sees Run now, grabs his bag and runs, and makes the tram just as the doors close."',
    'aria-label="Er schaut auf nextTram, sieht „Jetzt rennen“, schnappt seine Tasche, rennt los und erwischt die Bahn, gerade als die Türen schließen."'],
-  ['(03) Run mode', '(03) Rennmodus'],
+  ['(05) Run mode', '(05) Rennmodus'],
   ['<h2 class="h-xl">In a hurry?</h2>', '<h2 class="h-xl">Es eilt?</h2>'],
   ['nextTram shows the trams that are just leaving your stop. Run to make it.', 'nextTram zeigt dir auch die Bahnen, die gleich an deiner Haltestelle abfahren. Renn los, dann schaffst du’s.'],
 
   // ---------- 04 walk ----------
-  ['(04) Your pace', '(04) Dein Tempo'],
+  ['(02) Your pace', '(02) Dein Tempo'],
   ['Nobody knows your walk like you do.', 'Niemand kennt deinen Weg so gut wie du.'],
   ['Google Maps sends you out the front door and around the block, at an average pace. It doesn&rsquo;t know your back exit. In nextTram you set your own walking time, or time a real walk, and &ldquo;Leave in&rdquo; follows it.',
    'Google Maps schickt dich zur Haustür hinaus und einmal um den Block, im Durchschnittstempo. Deinen Hinterausgang kennt es nicht. In nextTram stellst du deine eigene Gehzeit ein oder stoppst einen echten Weg, und &bdquo;Los in&ldquo; richtet sich danach.'],
@@ -214,7 +214,7 @@ export default [
    'aria-label="Eine 3D-Karte der Nachbarschaft: Die Route der Karten-App führt zur Haustür hinaus und um den Block, 5 Minuten. Deine Abkürzung durch den Hinterausgang dauert 3, und „Los in“ richtet sich nach deinem Weg."'],
 
   // ---------- 05 problem ----------
-  ['(05) The problem', '(05) Das Problem'],
+  ['(03) The problem', '(03) Das Problem'],
   ['Other apps make you wait.', 'Andere Apps lassen dich warten.'],
   ['A typical transit app takes its time to load: a splash screen, offers, a search form, a spinner, and then a list you still have to work out. nextTram loads only what you need and already counts delays and your walk. One answer, right away.',
    'Eine typische ÖPNV-App lässt sich Zeit: Startbildschirm, Angebote, Suchformular, Ladekreisel, und dann eine Liste, aus der du dir alles selbst zusammenrechnen musst. nextTram lädt nur, was du brauchst, und rechnet Verspätungen und deinen Weg schon mit ein. Eine Antwort, sofort.'],
@@ -224,7 +224,7 @@ export default [
   ['<b>0</b><em>taps</em><span>0:01 to an answer</span>', '<b>0</b><em>Tipps</em><span>0:01 bis zur Antwort</span>'],
 
   // ---------- 06 delays ----------
-  ['(06) Delays', '(06) Verspätungen'],
+  ['(04) Delays', '(04) Verspätungen'],
   ['Late? Already counted.', 'Verspätet? Schon eingerechnet.'],
   ['aria-label="Instead of working out 18:13 plus 4 minutes delay minus a 4 minute walk, you hear: leave in 2 minutes"',
    'aria-label="Statt 18:13 plus 4 Minuten Verspätung minus 4 Minuten Fußweg auszurechnen, hörst du: los in 2 Minuten"'],
@@ -242,7 +242,7 @@ export default [
    'Der ganze Nahverkehr in Leipzig und Berlin. Wähl beim Einrichten deiner Haltestellen: Straßenbahn, Straßenbahn &amp; Bus oder alles.'],
 
   // ---------- 07 privacy ----------
-  ['(07) Private by design', '(07) Privat von Grund auf'],
+  ['(08) Private by design', '(08) Privat von Grund auf'],
   ['<span class="nos__no">No</span> <span class="nos__words" data-nos aria-hidden="true"><span class="is-on">login.</span><span>database.</span><span>account.</span></span><span class="sr-only">login, no database, no account.</span>',
    '<span class="nos__no">Kein</span> <span class="nos__words" data-nos aria-hidden="true"><span class="is-on">Login.</span><span>Datenspeicher.</span><span>Konto.</span></span><span class="sr-only">Login, kein Datenspeicher, kein Konto.</span>'],
 

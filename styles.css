@@ -934,8 +934,10 @@ html.is-making-open { overflow: hidden; }
 .nav__links .nav__alexa:hover { background: var(--paper); }
 .nav__links .nav__alexa i { width: 7px; height: 7px; border-radius: 50%; background: #06281a; }
 @media (max-width: 900px) { .nav__links a.nav__alexa { display: inline-flex; } }
-@media (max-width: 560px) { .nav__links { gap: 8px; } .nav__links a { white-space: nowrap; } .nav__links a.nav__alexa { padding: 9px 12px; } }
-@media (max-width: 420px) { .nav__brand span { display: none; } .nav__links a.nav__alexa i { display: none; } .nav__links a.nav__alexa, .nav__links .nav__cta { padding: 9px 11px; letter-spacing: .04em; } }
+/* phones: logo, language and Open the app only, so nothing runs off the edge */
+@media (max-width: 640px) { .nav__links { gap: 10px; } .nav__links a { white-space: nowrap; } .nav__links a.nav__alexa { display: none; } }
+@media (max-width: 420px) { .nav__links .nav__cta { padding: 9px 11px; letter-spacing: .04em; } }
+@media (max-width: 374px) { .nav__brand span { display: none; } }
 
 .integr { padding-block: var(--sec); border-block: 1px solid var(--ink-3); overflow: hidden; }
 .integr__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
