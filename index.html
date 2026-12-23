@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>nextTram</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ask your voice assistant when the next tram leaves. Live LVB and BVG departures, your stop, your direction, your walking pace. Phone and Wear OS.">
+<meta name="description" content="Know when to leave for your tram, or just ask your voice assistant. Live LVB and BVG departures, your stop, your direction, your walking pace. Phone and Wear OS.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="./">
@@ -73,9 +73,9 @@
     <span>nextTram</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
-    <a href="#bridge">How it works</a>
-    <a href="#walk">Your pace</a>
     <a href="#app">The app</a>
+    <a href="#walk">Your pace</a>
+    <a href="#bridge">How it works</a>
     <a class="nav__alexa" href="#assistants"><i></i><span>AI integrations</span></a>
     <span class="nav__lang" role="group" aria-label="Language / Sprache"><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="de.html" hreflang="de" lang="de" data-lang="de">DE</a></span>
     <a class="nav__cta" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener">Open the app</a>
@@ -102,48 +102,193 @@
       </h1>
 
       <div class="hero__bottom">
-        <p class="hero__lede"><strong>nextTram</strong> is the tram app that gives you the information you want: when the next tram leaves.</p>
+        <p class="hero__lede"><strong>nextTram</strong> tells you when to leave for your tram. Delays and your walk are already counted.</p>
         <div class="hero__ctas">
-          <a class="btn btn--ghost" href="#android"><span>Learn more</span><span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn--ghost" href="#app"><span>Learn more</span><span aria-hidden="true">&darr;</span></a>
           <a class="btn btn--primary" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener" data-magnetic><span>Open the app</span><span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ ANDROID: download the APK (always the newest build of the android-latest release) ============ -->
-  <section class="apk" id="android" aria-labelledby="apk-title">
-    <div class="wrap">
-      <div class="apk__card">
-        <div class="apk__icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="5" width="30" height="54" rx="7"/><path d="M28 10.5h8"/><path d="M32 21v18M24.5 32 32 39.5 39.5 32"/><path d="M25 47h14"/></svg>
-        </div>
-        <div class="apk__copy">
-          <p class="apk__kick"><b>Android</b><span>Direct download &middot; .apk</span></p>
-          <h2 class="apk__title" id="apk-title">nextTram, <span>now on your Android.</span></h2>
-          <p class="apk__lede">The full app on your home screen: <strong>live departures and your leave-by time</strong>, one tap away. Download the .apk on your phone, open it, and allow the install.</p>
-          <div class="apk__btns">
-            <a class="btn btn--primary apk__btn" href="https://github.com/mateusmorgado/next-tram/releases/download/android-latest/NextTram.apk" download data-magnetic>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-              <span>Download the .apk</span>
-            </a>
-            <a class="apk__more" href="https://github.com/mateusmorgado/next-tram/releases/tag/android-latest" target="_blank" rel="noopener">Release notes on GitHub <span aria-hidden="true">&#8599;</span></a>
+  <!-- ============ 01 THE APP: phone + watch, over photo ============ -->
+  <section class="stops" id="app">
+    <picture>
+      <source type="image/webp" srcset="assets/img/photo/leipzig-crossing-1200.webp 1200w, assets/img/photo/leipzig-crossing-2400.webp 2400w" sizes="(orientation: portrait) 230vh, 100vw">
+      <img data-parallax src="assets/img/photo/leipzig-crossing-1200.jpg" srcset="assets/img/photo/leipzig-crossing-1200.jpg 1200w, assets/img/photo/leipzig-crossing-2400.jpg 2400w" sizes="(orientation: portrait) 230vh, 100vw" alt="Two Leipzig trams crossing at a junction under a pink evening sky" loading="lazy">
+    </picture>
+    <div class="wrap grid12 stops__inner">
+      <div class="stops__text">
+        <p class="label label--light">(01) The app</p>
+        <div class="says" data-says>
+          <div class="says__item is-on">
+            <h2 class="h-xl">A clean screen. One&nbsp;answer.</h2>
+            <p class="body-lg">Open nextTram and the first thing you see is when to leave. No menus, no search form, no offers to scroll past.</p>
           </div>
-          <p class="apk__meta mono"><span>Android 7+</span><span>3.5&nbsp;MB</span><span>Always the latest build</span></p>
+          <div class="says__item">
+            <p class="h-xl" role="presentation">Between two stops? Set&nbsp;both.</p>
+            <p class="body-lg">Program two stops, each with its own walk. nextTram checks both at the same time and tells you which one to head for.</p>
+          </div>
+          <div class="says__item">
+            <p class="h-xl" role="presentation">Nothing you don&rsquo;t&nbsp;need.</p>
+            <p class="body-lg">No tickets, offers or news. Delays and your walk are already counted in, so the screen only shows the tram, the stop and when to go.</p>
+          </div>
         </div>
-        <figure class="apk__qr">
-          <svg viewBox="-2 -2 45 45" shape-rendering="crispEdges" role="img" aria-label="QR code that downloads the nextTram Android app"><rect x="-2" y="-2" width="45" height="45" fill="#fff"/><path stroke="#101114" d="M0 0.5h7m2 0h5m1 0h2m1 0h3m2 0h1m4 0h5m1 0h7M0 1.5h1m5 0h1m4 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m2 0h2m5 0h2m1 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h5m1 0h1m7 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h4m1 0h3m4 0h3m9 0h1M0 8.5h1m1 0h5m2 0h2m2 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h5M0 9.5h1m1 0h4m2 0h3m1 0h1m2 0h1m3 0h2m2 0h2m3 0h9m1 0h1m1 0h1M1 10.5h2m2 0h2m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m4 0h2m1 0h1m1 0h1m1 0h2M2 11.5h1m1 0h2m1 0h1m4 0h1m7 0h2m4 0h3m1 0h6m1 0h1m1 0h1M2 12.5h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h4m3 0h2m1 0h3m1 0h1m1 0h1m5 0h2M0 13.5h1m1 0h4m1 0h6m1 0h2m2 0h1m1 0h2m2 0h1m2 0h3m3 0h4m3 0h1M1 14.5h4m1 0h2m5 0h1m2 0h1m2 0h1m1 0h2m3 0h1m2 0h1m2 0h2m2 0h1m1 0h1M0 15.5h1m1 0h2m7 0h1m1 0h1m2 0h1m2 0h4m1 0h1m3 0h1m1 0h2m2 0h4m2 0h1M0 16.5h1m1 0h1m2 0h2m2 0h4m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M1 17.5h1m1 0h3m2 0h6m1 0h3m2 0h4m1 0h1m2 0h1m1 0h3m1 0h4m2 0h1M0 18.5h4m2 0h1m1 0h4m4 0h2m2 0h2m3 0h4m1 0h1m1 0h1m1 0h1m1 0h3M0 19.5h2m1 0h1m3 0h1m3 0h1m2 0h2m1 0h6m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1M0 20.5h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1M1 21.5h1m1 0h3m2 0h2m3 0h2m1 0h1m1 0h3m1 0h2m1 0h1m2 0h2m1 0h4m1 0h1m2 0h2M0 22.5h1m2 0h2m1 0h1m2 0h1m3 0h2m1 0h3m1 0h3m1 0h4m2 0h1m2 0h1m1 0h2m1 0h1M0 23.5h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1M0 24.5h2m1 0h2m1 0h2m1 0h2m1 0h1m1 0h4m4 0h1m1 0h6m1 0h1m6 0h3M0 25.5h2m1 0h3m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h1m2 0h1m2 0h1m1 0h5M0 26.5h3m1 0h4m1 0h1m7 0h1m3 0h2m3 0h2m4 0h2m2 0h1M1 27.5h1m1 0h2m3 0h3m1 0h1m1 0h3m3 0h4m2 0h2m2 0h3m2 0h1m1 0h1m1 0h1M2 28.5h2m1 0h2m1 0h2m1 0h3m2 0h2m2 0h1m1 0h4m2 0h4m5 0h2M0 29.5h1m3 0h1m2 0h3m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h4m1 0h2M0 30.5h1m1 0h2m1 0h4m1 0h3m5 0h1m1 0h1m2 0h2m1 0h3m4 0h6M0 31.5h1m2 0h2m2 0h1m2 0h4m4 0h1m2 0h3m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1M0 32.5h1m3 0h4m1 0h3m1 0h5m4 0h6m1 0h1m2 0h5m1 0h1M8 33.5h2m1 0h2m3 0h1m2 0h1m2 0h2m4 0h2m2 0h1m3 0h5M0 34.5h7m3 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M0 35.5h1m5 0h1m1 0h2m1 0h2m1 0h1m5 0h1m5 0h1m2 0h2m1 0h1m3 0h2M0 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h4m3 0h2m3 0h5m1 0h1m1 0h1M0 37.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1M0 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m3 0h2m3 0h1m1 0h2m2 0h1m1 0h5M0 39.5h1m5 0h1m3 0h5m6 0h3m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M0 40.5h7m1 0h2m2 0h1m1 0h3m3 0h1m1 0h5m2 0h1m1 0h1m2 0h3m1 0h1"/></svg>
-          <figcaption>On a computer?<br>Scan with your phone.</figcaption>
-        </figure>
+      </div>
+      <!-- App dark UI, rebuilt in HTML -->
+      <div class="device" role="img" aria-label="The nextTram app in dark mode with sample departures, and the same answer on a Wear OS watch">
+        <div class="phone">
+          <div class="app">
+            <div class="app__bar"><span class="app__logo"></span><div><b>nextTram</b><small>Leipzig &middot; LVB</small></div></div>
+            <div class="app__chips"><span class="on">Hbf</span><span>Augustusplatz</span><span>Berlin M10</span></div>
+            <div class="app__route">Edlichstraße / Torgauer Platz &rarr; Hauptbahnhof</div>
+            <div class="app__hero">
+              <small>GO TO STOP</small>
+              <b class="app__stop" data-app-stop>Torgauer Platz</b>
+              <div class="app__line"><span class="badge" data-app-line data-line="3">3</span><span data-app-dest>&rarr; Knautkleeberg</span></div>
+              <div class="app__count"><span data-app-min>6:29</span><em data-app-sec>6 min</em></div>
+              <span class="app__ghost" aria-hidden="true" data-app-ghost>TP</span>
+              <div class="app__leave"><span>&#x1F6B6; <b data-app-leave>Leave in 2 min</b></span><small data-app-walk>4 min walk</small></div>
+            </div>
+            <div class="app__stops">
+              <div class="app__stopcard" data-stopcard="0"><small>Stop 1 &middot; 2 min walk</small><b>Edlichstraße</b><span><i class="badge" data-line="7">7</i> <em data-sc-min="0">10 min</em></span></div>
+              <div class="app__stopcard is-best" data-stopcard="1"><small>Stop 2 &middot; 4 min walk <u>Best</u></small><b>Torgauer Platz</b><span><i class="badge" data-line="3">3</i> <em data-sc-min="1">6 min</em></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="device__watch" aria-hidden="true">
+          <div class="watch__body">
+            <div class="watch__face">
+              <span class="watch__ghost" data-w-ghost data-line="3">3</span>
+              <b class="watch__stop" data-w-stop>Torgauer Platz</b>
+              <span class="watch__line"><i class="badge" data-w-line data-line="3">3</i> <span data-w-dest>&rarr; Knautkleeberg</span></span>
+              <span class="watch__time" data-w-time>6:29</span>
+              <span class="watch__leave">&#x1F6B6; <span data-w-leave>Leave in 2 min</span></span>
+            </div>
+          </div>
+        </div>
+        <p class="device__note mono">Live demo &middot; phone and Wear OS watch &middot; sample departures</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ INTEGRATIONS: one card each, swipe sideways ============ -->
+  <!-- ============ 02 THE MAP: screen recordings of the app's live map, one phone, four clips ============ -->
+  <section class="map" id="map" aria-labelledby="map-title" data-map>
+    <div class="wrap grid12 map__inner">
+      <div class="map__text">
+        <p class="label">(02) The live map</p>
+        <h2 class="h-xl" id="map-title">See your tram coming.</h2>
+        <p class="body-lg">The new live map shows the trams of Leipzig and Berlin moving through the city. Positions are worked out from the timetable and live delays, not GPS.</p>
+        <ul class="map__picks">
+          <li><button type="button" class="map__pick is-on" data-map-pick aria-pressed="true"><b>One tap from home</b><span>Open the map and it flies to your city.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" class="map__pick" data-map-pick aria-pressed="false"><b>Leipzig, moving</b><span>Every tram in its own line colour.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" class="map__pick" data-map-pick aria-pressed="false"><b>Tap any stop</b><span>See what leaves next, and if it&rsquo;s late.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" class="map__pick" data-map-pick aria-pressed="false"><b>Berlin too</b><span>The same map around Alexanderplatz.</span><i aria-hidden="true"></i></button></li>
+        </ul>
+      </div>
+      <div class="map__device">
+        <div class="phone map__phone">
+          <div class="map__screen" role="img" aria-label="Screen recording of the live map in nextTram: trams as numbered dots in their line colours moving along the streets">
+            <video class="map__clip is-on" data-map-clip muted playsinline preload="none" poster="assets/video/map/open-poster.jpg"><source src="assets/video/map/open.webm" type="video/webm"><source src="assets/video/map/open.mp4" type="video/mp4"></video>
+            <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/leipzig-poster.jpg"><source src="assets/video/map/leipzig.webm" type="video/webm"><source src="assets/video/map/leipzig.mp4" type="video/mp4"></video>
+            <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/stop-poster.jpg"><source src="assets/video/map/stop.webm" type="video/webm"><source src="assets/video/map/stop.mp4" type="video/mp4"></video>
+            <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/berlin-poster.jpg"><source src="assets/video/map/berlin.webm" type="video/webm"><source src="assets/video/map/berlin.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <p class="device__note mono map__note"><span>Recorded in the app &middot; city clips at 5&times; speed &middot; map &copy; OpenStreetMap</span><button type="button" class="map__pause" data-map-pause data-play="Play" data-pause="Pause">Pause</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03-05: pinned, scrolled sideways on wide screens (main.js); stacked on phones ============ -->
+  <div class="hs" data-hs>
+  <div class="hs__track" data-hs-track>
+  <!-- 03 WALK -->
+  <section class="walk" id="walk" data-walk-section>
+    <div class="wrap grid12 walk__inner">
+      <div class="walk__text">
+        <p class="label">(03) Your pace</p>
+        <h2 class="h-lg">Nobody knows your walk like you do.</h2>
+        <p class="body-lg">Google Maps sends you out the front door and around the block, at an average pace. It doesn&rsquo;t know your back exit. In nextTram you set your own walking time, or time a real walk, and &ldquo;Leave in&rdquo; follows it.</p>
+      </div>
+      <div class="appdemo walk__demo" role="img" aria-label="A 3D map of the neighbourhood: the map app's route goes out the front door and around the block in 5 minutes, your own shortcut through the back exit takes 3, and Leave in follows your walk.">
+        <div class="in-stage" data-step="walk" data-demo="walk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PROBLEM: the app's own race animation -->
+  <section class="problem" id="problem">
+    <div class="wrap grid12 problem__inner">
+      <div class="problem__text">
+        <p class="label">(04) The problem</p>
+        <h2 class="h-lg">Other apps make you wait.</h2>
+        <p class="body-lg">A typical transit app takes its time to load: a splash screen, offers, a search form, a spinner, and then a list you still have to work out. nextTram loads only what you need and already counts delays and your walk. One answer, right away.</p>
+      </div>
+      <div class="appdemo problem__demo" role="img" aria-label="Side by side: a typical transit app takes 7 taps and about 18 seconds to load, search and list, while nextTram shows when to leave after 1 second with 0 taps.">
+        <div class="in-stage" data-step="fast" data-demo="fast"></div>
+        <div class="taps" data-taps aria-hidden="true">
+          <div class="taps__col taps__col--slow"><small>Typical transit app</small><b>7</b><em>taps</em><span>0:18 to an answer</span></div>
+          <div class="taps__col taps__col--us"><small>nextTram</small><b>0</b><em>taps</em><span>0:01 to an answer</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 DELAYS -->
+  <section class="late" id="late">
+    <div class="wrap">
+      <p class="label">(05) Delays</p>
+      <h2 class="h-xl late__title">Late? Already counted.</h2>
+      <div class="eq" data-eq role="img" aria-label="Instead of working out 18:13 plus 4 minutes delay minus a 4 minute walk, you hear: leave in 2 minutes">
+        <div class="eq__old mono" aria-hidden="true"><span>18:13</span><span class="eq__delay">+4</span><span>&minus;&nbsp;4&nbsp;walk</span><span>=&nbsp;?</span></div>
+        <div class="eq__new" aria-hidden="true"><span class="mono">You hear</span><b>Leave in 2 min</b></div>
+      </div>
+      <div class="late__foot">
+        <p class="body-lg">No more mental arithmetic on the LVB or BVG app. Delays are folded into the countdown, and punctuality comes as one plain word.</p>
+        <ul class="punctual"><li class="p-early">early</li><li class="p-ok">on time</li><li class="p-late">late</li><li class="p-late2">+late</li><li class="p-late3">++late</li></ul>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <!-- ============ 06 FILM: run mode (the phone's green screen is a real screenshot of the app in Run) ============ -->
+  <section class="film film--clear" id="run" data-film>
+    <div class="film__frame" data-film-frame>
+      <video muted playsinline loop preload="none" poster="assets/video/runmode-poster.jpg" data-src="assets/video/runmode" data-lazy aria-label="He checks nextTram, sees Run now, grabs his bag and runs, and makes the tram just as the doors close."></video>
+      <div class="film-tone" aria-hidden="true"></div><div class="fine-grain" aria-hidden="true"></div>
+    </div>
+    <div class="film__caption wrap">
+      <p class="label label--light">(06) Run mode</p>
+      <h2 class="h-xl">In a hurry?</h2>
+      <p class="body-lg">nextTram shows the trams that are just leaving your stop. Run to make it.</p>
+    </div>
+  </section>
+
+  <!-- ============ TICKER: a stop display ============ -->
+  <div class="ticker" role="img" aria-label="Live-style ticker of upcoming trams in Leipzig and Berlin.">
+    <div class="ticker__track dot" data-marquee aria-hidden="true">
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
+      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
+    </div>
+  </div>
+
+  <!-- ============ 07 INTEGRATIONS: one card each, swipe sideways ============ -->
   <section class="integr" id="assistants" aria-labelledby="integr-title">
     <div class="wrap integr__head">
       <div>
-        <p class="label">AI integrations</p>
+        <p class="label">(07) AI integrations</p>
         <h2 class="h-lg integr__swap" id="integr-title" data-swap><span class="integr__a">LVB and BVG don&rsquo;t talk to your assistant. <span class="hl">nextTram does.</span></span><span class="integr__b" aria-hidden="true">Ask the one you already use.</span></h2>
       </div>
       <div class="integr__nav">
@@ -197,92 +342,13 @@
     <div class="wrap integr__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
   </section>
 
-  <!-- ============ TICKER: a stop display ============ -->
-  <div class="ticker" role="img" aria-label="Live-style ticker of upcoming trams in Leipzig and Berlin.">
-    <div class="ticker__track dot" data-marquee aria-hidden="true">
-      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="3">3</b> Knautkleeberg <em>6 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="8">8</b> Grünau-Nord <em>9 min</em></span><span class="t-sep">&#9679;</span>
-      <span><b class="t-line" data-line="10">10</b> Hauptbahnhof <em>4 min</em></span><span class="t-sep">&#9679;</span>
-    </div>
-  </div>
-
-  <!-- ============ 01 THE APP: phone + watch, over photo ============ -->
-  <section class="stops" id="app">
-    <picture>
-      <source type="image/webp" srcset="assets/img/photo/leipzig-crossing-1200.webp 1200w, assets/img/photo/leipzig-crossing-2400.webp 2400w" sizes="(orientation: portrait) 230vh, 100vw">
-      <img data-parallax src="assets/img/photo/leipzig-crossing-1200.jpg" srcset="assets/img/photo/leipzig-crossing-1200.jpg 1200w, assets/img/photo/leipzig-crossing-2400.jpg 2400w" sizes="(orientation: portrait) 230vh, 100vw" alt="Two Leipzig trams crossing at a junction under a pink evening sky" loading="lazy">
-    </picture>
-    <div class="wrap grid12 stops__inner">
-      <div class="stops__text">
-        <p class="label label--light">(01) The app</p>
-        <div class="says" data-says>
-          <div class="says__item is-on">
-            <h2 class="h-xl">A clean screen. One&nbsp;answer.</h2>
-            <p class="body-lg">Open nextTram and the first thing you see is when to leave. No menus, no search form, no offers to scroll past.</p>
-          </div>
-          <div class="says__item">
-            <p class="h-xl" role="presentation">Between two stops? Set&nbsp;both.</p>
-            <p class="body-lg">Program two stops, each with its own walk. nextTram checks both at the same time and tells you which one to head for.</p>
-          </div>
-          <div class="says__item">
-            <p class="h-xl" role="presentation">Nothing you don&rsquo;t&nbsp;need.</p>
-            <p class="body-lg">No tickets, maps or news. Delays and your walk are already counted in, so the screen only shows the tram, the stop and when to go.</p>
-          </div>
-        </div>
-      </div>
-      <!-- App dark UI, rebuilt in HTML -->
-      <div class="device" role="img" aria-label="The nextTram app in dark mode with sample departures, and the same answer on a Wear OS watch">
-        <div class="phone">
-          <div class="app">
-            <div class="app__bar"><span class="app__logo"></span><div><b>nextTram</b><small>Leipzig &middot; LVB</small></div></div>
-            <div class="app__chips"><span class="on">Hbf</span><span>Augustusplatz</span><span>Berlin M10</span></div>
-            <div class="app__route">Edlichstraße / Torgauer Platz &rarr; Hauptbahnhof</div>
-            <div class="app__hero">
-              <small>GO TO STOP</small>
-              <b class="app__stop" data-app-stop>Torgauer Platz</b>
-              <div class="app__line"><span class="badge" data-app-line data-line="3">3</span><span data-app-dest>&rarr; Knautkleeberg</span></div>
-              <div class="app__count"><span data-app-min>6:29</span><em data-app-sec>6 min</em></div>
-              <span class="app__ghost" aria-hidden="true" data-app-ghost>TP</span>
-              <div class="app__leave"><span>&#x1F6B6; <b data-app-leave>Leave in 2 min</b></span><small data-app-walk>4 min walk</small></div>
-            </div>
-            <div class="app__stops">
-              <div class="app__stopcard" data-stopcard="0"><small>Stop 1 &middot; 2 min walk</small><b>Edlichstraße</b><span><i class="badge" data-line="7">7</i> <em data-sc-min="0">10 min</em></span></div>
-              <div class="app__stopcard is-best" data-stopcard="1"><small>Stop 2 &middot; 4 min walk <u>Best</u></small><b>Torgauer Platz</b><span><i class="badge" data-line="3">3</i> <em data-sc-min="1">6 min</em></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="device__watch" aria-hidden="true">
-          <div class="watch__body">
-            <div class="watch__face">
-              <span class="watch__ghost" data-w-ghost data-line="3">3</span>
-              <b class="watch__stop" data-w-stop>Torgauer Platz</b>
-              <span class="watch__line"><i class="badge" data-w-line data-line="3">3</i> <span data-w-dest>&rarr; Knautkleeberg</span></span>
-              <span class="watch__time" data-w-time>6:29</span>
-              <span class="watch__leave">&#x1F6B6; <span data-w-leave>Leave in 2 min</span></span>
-            </div>
-          </div>
-        </div>
-        <p class="device__note mono">Live demo &middot; phone and Wear OS watch &middot; sample departures</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 02 HOW IT WORKS: the architecture, drawn as a line map, with live numbers ============
+  <!-- ============ 08 HOW IT WORKS: the architecture, drawn as a line map, with live numbers ============
        Every fact here is checked against the app repo (github.com/mateusmorgado/next-tram).
        The call counts load live from the production API (/api/stats); the departures are samples. -->
   <section class="how" id="bridge" aria-labelledby="how-title" data-how>
     <div class="wrap">
       <header class="grid12 how__intro">
-        <p class="label">(02) How it works</p>
+        <p class="label">(08) How it works</p>
         <h2 class="h-lg" id="how-title">See how the app connects to your assistant, without a login.</h2>
         <button type="button" class="how__toggle" aria-expanded="false" aria-controls="how-body" data-how-toggle><span data-how-label>Show me how</span> <i aria-hidden="true">&darr;</i></button>
       </header>
@@ -641,72 +707,6 @@ Content-Type: text/plain; charset=utf-8
     </div>
   </section>
 
-  <!-- ============ 03 FILM: run mode (the phone's green screen is a real screenshot of the app in Run) ============ -->
-  <section class="film film--clear" id="run" data-film>
-    <div class="film__frame" data-film-frame>
-      <video muted playsinline loop preload="none" poster="assets/video/runmode-poster.jpg" data-src="assets/video/runmode" data-lazy aria-label="He checks nextTram, sees Run now, grabs his bag and runs, and makes the tram just as the doors close."></video>
-      <div class="film-tone" aria-hidden="true"></div><div class="fine-grain" aria-hidden="true"></div>
-    </div>
-    <div class="film__caption wrap">
-      <p class="label label--light">(03) Run mode</p>
-      <h2 class="h-xl">In a hurry?</h2>
-      <p class="body-lg">nextTram shows the trams that are just leaving your stop. Run to make it.</p>
-    </div>
-  </section>
-
-  <!-- ============ 04-06: pinned, scrolled sideways on wide screens (main.js); stacked on phones ============ -->
-  <div class="hs" data-hs>
-  <div class="hs__track" data-hs-track>
-  <!-- 04 WALK -->
-  <section class="walk" id="walk" data-walk-section>
-    <div class="wrap grid12 walk__inner">
-      <div class="walk__text">
-        <p class="label">(04) Your pace</p>
-        <h2 class="h-lg">Nobody knows your walk like you do.</h2>
-        <p class="body-lg">Google Maps sends you out the front door and around the block, at an average pace. It doesn&rsquo;t know your back exit. In nextTram you set your own walking time, or time a real walk, and &ldquo;Leave in&rdquo; follows it.</p>
-      </div>
-      <div class="appdemo walk__demo" role="img" aria-label="A 3D map of the neighbourhood: the map app's route goes out the front door and around the block in 5 minutes, your own shortcut through the back exit takes 3, and Leave in follows your walk.">
-        <div class="in-stage" data-step="walk" data-demo="walk"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 PROBLEM: the app's own race animation -->
-  <section class="problem" id="problem">
-    <div class="wrap grid12 problem__inner">
-      <div class="problem__text">
-        <p class="label">(05) The problem</p>
-        <h2 class="h-lg">Other apps make you wait.</h2>
-        <p class="body-lg">A typical transit app takes its time to load: a splash screen, offers, a search form, a spinner, and then a list you still have to work out. nextTram loads only what you need and already counts delays and your walk. One answer, right away.</p>
-      </div>
-      <div class="appdemo problem__demo" role="img" aria-label="Side by side: a typical transit app takes 7 taps and about 18 seconds to load, search and list, while nextTram shows when to leave after 1 second with 0 taps.">
-        <div class="in-stage" data-step="fast" data-demo="fast"></div>
-        <div class="taps" data-taps aria-hidden="true">
-          <div class="taps__col taps__col--slow"><small>Typical transit app</small><b>7</b><em>taps</em><span>0:18 to an answer</span></div>
-          <div class="taps__col taps__col--us"><small>nextTram</small><b>0</b><em>taps</em><span>0:01 to an answer</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 DELAYS -->
-  <section class="late" id="late">
-    <div class="wrap">
-      <p class="label">(06) Delays</p>
-      <h2 class="h-xl late__title">Late? Already counted.</h2>
-      <div class="eq" data-eq role="img" aria-label="Instead of working out 18:13 plus 4 minutes delay minus a 4 minute walk, you hear: leave in 2 minutes">
-        <div class="eq__old mono" aria-hidden="true"><span>18:13</span><span class="eq__delay">+4</span><span>&minus;&nbsp;4&nbsp;walk</span><span>=&nbsp;?</span></div>
-        <div class="eq__new" aria-hidden="true"><span class="mono">You hear</span><b>Leave in 2 min</b></div>
-      </div>
-      <div class="late__foot">
-        <p class="body-lg">No more mental arithmetic on the LVB or BVG app. Delays are folded into the countdown, and punctuality comes as one plain word.</p>
-        <ul class="punctual"><li class="p-early">early</li><li class="p-ok">on time</li><li class="p-late">late</li><li class="p-late2">+late</li><li class="p-late3">++late</li></ul>
-      </div>
-    </div>
-  </section>
-  </div>
-  </div>
-
   <!-- ============ BANNER: not only trams ============ -->
   <aside class="modes" aria-labelledby="modes-title">
     <div class="wrap modes__inner">
@@ -721,11 +721,39 @@ Content-Type: text/plain; charset=utf-8
     </div>
   </aside>
 
-  <!-- ============ 07 PRIVACY ============ -->
+  <!-- ============ 09 PRIVACY ============ -->
   <section class="nos" id="private">
     <div class="wrap">
-      <p class="label">(07) Private by design</p>
+      <p class="label">(09) Private by design</p>
       <p class="nos__line"><span class="nos__no">No</span> <span class="nos__words" data-nos aria-hidden="true"><span class="is-on">login.</span><span>database.</span><span>account.</span></span><span class="sr-only">login, no database, no account.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ ANDROID: download the APK (always the newest build of the android-latest release) ============ -->
+  <section class="apk" id="android" aria-labelledby="apk-title">
+    <div class="wrap">
+      <div class="apk__card">
+        <div class="apk__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="5" width="30" height="54" rx="7"/><path d="M28 10.5h8"/><path d="M32 21v18M24.5 32 32 39.5 39.5 32"/><path d="M25 47h14"/></svg>
+        </div>
+        <div class="apk__copy">
+          <p class="apk__kick"><b>Android</b><span>Direct download &middot; .apk</span></p>
+          <h2 class="apk__title" id="apk-title">nextTram, <span>now on your Android.</span></h2>
+          <p class="apk__lede">The full app on your home screen: <strong>live departures and your leave-by time</strong>, one tap away. Download the .apk on your phone, open it, and allow the install.</p>
+          <div class="apk__btns">
+            <a class="btn btn--primary apk__btn" href="https://github.com/mateusmorgado/next-tram/releases/download/android-latest/NextTram.apk" download data-magnetic>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+              <span>Download the .apk</span>
+            </a>
+            <a class="apk__more" href="https://github.com/mateusmorgado/next-tram/releases/tag/android-latest" target="_blank" rel="noopener">Release notes on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <p class="apk__meta mono"><span>Android 7+</span><span>3.5&nbsp;MB</span><span>Always the latest build</span></p>
+        </div>
+        <figure class="apk__qr">
+          <svg viewBox="-2 -2 45 45" shape-rendering="crispEdges" role="img" aria-label="QR code that downloads the nextTram Android app"><rect x="-2" y="-2" width="45" height="45" fill="#fff"/><path stroke="#101114" d="M0 0.5h7m2 0h5m1 0h2m1 0h3m2 0h1m4 0h5m1 0h7M0 1.5h1m5 0h1m4 0h1m2 0h2m2 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m2 0h2m5 0h2m1 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h5m1 0h1m7 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h4m1 0h3m4 0h3m9 0h1M0 8.5h1m1 0h5m2 0h2m2 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h5M0 9.5h1m1 0h4m2 0h3m1 0h1m2 0h1m3 0h2m2 0h2m3 0h9m1 0h1m1 0h1M1 10.5h2m2 0h2m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m4 0h2m1 0h1m1 0h1m1 0h2M2 11.5h1m1 0h2m1 0h1m4 0h1m7 0h2m4 0h3m1 0h6m1 0h1m1 0h1M2 12.5h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h4m3 0h2m1 0h3m1 0h1m1 0h1m5 0h2M0 13.5h1m1 0h4m1 0h6m1 0h2m2 0h1m1 0h2m2 0h1m2 0h3m3 0h4m3 0h1M1 14.5h4m1 0h2m5 0h1m2 0h1m2 0h1m1 0h2m3 0h1m2 0h1m2 0h2m2 0h1m1 0h1M0 15.5h1m1 0h2m7 0h1m1 0h1m2 0h1m2 0h4m1 0h1m3 0h1m1 0h2m2 0h4m2 0h1M0 16.5h1m1 0h1m2 0h2m2 0h4m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M1 17.5h1m1 0h3m2 0h6m1 0h3m2 0h4m1 0h1m2 0h1m1 0h3m1 0h4m2 0h1M0 18.5h4m2 0h1m1 0h4m4 0h2m2 0h2m3 0h4m1 0h1m1 0h1m1 0h1m1 0h3M0 19.5h2m1 0h1m3 0h1m3 0h1m2 0h2m1 0h6m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1M0 20.5h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1M1 21.5h1m1 0h3m2 0h2m3 0h2m1 0h1m1 0h3m1 0h2m1 0h1m2 0h2m1 0h4m1 0h1m2 0h2M0 22.5h1m2 0h2m1 0h1m2 0h1m3 0h2m1 0h3m1 0h3m1 0h4m2 0h1m2 0h1m1 0h2m1 0h1M0 23.5h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h1M0 24.5h2m1 0h2m1 0h2m1 0h2m1 0h1m1 0h4m4 0h1m1 0h6m1 0h1m6 0h3M0 25.5h2m1 0h3m1 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h1m2 0h1m2 0h1m1 0h5M0 26.5h3m1 0h4m1 0h1m7 0h1m3 0h2m3 0h2m4 0h2m2 0h1M1 27.5h1m1 0h2m3 0h3m1 0h1m1 0h3m3 0h4m2 0h2m2 0h3m2 0h1m1 0h1m1 0h1M2 28.5h2m1 0h2m1 0h2m1 0h3m2 0h2m2 0h1m1 0h4m2 0h4m5 0h2M0 29.5h1m3 0h1m2 0h3m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m2 0h3m1 0h4m1 0h2M0 30.5h1m1 0h2m1 0h4m1 0h3m5 0h1m1 0h1m2 0h2m1 0h3m4 0h6M0 31.5h1m2 0h2m2 0h1m2 0h4m4 0h1m2 0h3m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1M0 32.5h1m3 0h4m1 0h3m1 0h5m4 0h6m1 0h1m2 0h5m1 0h1M8 33.5h2m1 0h2m3 0h1m2 0h1m2 0h2m4 0h2m2 0h1m3 0h5M0 34.5h7m3 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M0 35.5h1m5 0h1m1 0h2m1 0h2m1 0h1m5 0h1m5 0h1m2 0h2m1 0h1m3 0h2M0 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h4m3 0h2m3 0h5m1 0h1m1 0h1M0 37.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m2 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1M0 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m3 0h2m3 0h1m1 0h2m2 0h1m1 0h5M0 39.5h1m5 0h1m3 0h5m6 0h3m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M0 40.5h7m1 0h2m2 0h1m1 0h3m3 0h1m1 0h5m2 0h1m1 0h1m2 0h3m1 0h1"/></svg>
+          <figcaption>On a computer?<br>Scan with your phone.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
