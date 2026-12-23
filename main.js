@@ -158,7 +158,7 @@
     }, { threshold: 0.05 }).observe($('[data-hero]'));
   }
 
-  /* ---------- 08: No login. / No database. / No account. ---------- */
+  /* ---------- 09: No login. / No database. / No account. ---------- */
   const nos = $('[data-nos]');
   if (nos && !reduce) {
     const words = $$('span', nos); let k = 0, timer = null;
@@ -193,6 +193,37 @@
     if (e.isIntersecting) { load(v); tryPlay(v).catch(() => {}); } else if (!v.paused) v.pause();
   }), { rootMargin: '300px 0px' });
   $$('video[data-lazy]').forEach(v => lazyIO.observe(v));
+
+  /* ---------- 02 the live map: one clip plays, then hands over to the next ---------- */
+  const mapSec = $('[data-map]');
+  if (mapSec) {
+    const clips = $$('[data-map-clip]', mapSec), picks = $$('[data-map-pick]', mapSec), pause = $('[data-map-pause]', mapSec);
+    let k = 0, visible = false, paused = false;
+    const run = () => { if (visible && !paused) tryPlay(clips[k]).catch(() => {}); else clips[k].pause(); };
+    const setPaused = p => { paused = p; pause.textContent = p ? pause.dataset.play : pause.dataset.pause; };
+    const show = n => {
+      if (n !== k) {
+        clips[k].pause(); clips[k].classList.remove('is-on');
+        picks[k].classList.remove('is-on'); picks[k].setAttribute('aria-pressed', 'false'); picks[k].style.setProperty('--p', 0);
+        k = n;
+        clips[k].classList.add('is-on');
+        picks[k].classList.add('is-on'); picks[k].setAttribute('aria-pressed', 'true');
+      }
+      if (clips[k].readyState) clips[k].currentTime = 0;
+      run();
+    };
+    clips.forEach((v, i) => {
+      v.addEventListener('ended', () => { if (i === k) show((k + 1) % clips.length); });
+      v.addEventListener('timeupdate', () => { if (i === k && v.duration) picks[i].style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
+    });
+    picks.forEach((b, i) => b.addEventListener('click', () => { setPaused(false); show(i); }));
+    pause.addEventListener('click', () => { setPaused(!paused); run(); });
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); clips.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; });
+    }, { rootMargin: '600px 0px' }).observe(mapSec);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.15 }).observe($('.map__screen', mapSec));
+  }
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
@@ -574,7 +605,7 @@
         gsap.fromTo(f, { clipPath: inset }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 85%', end: 'center center', scrub: true } });
       });
 
-      // 02-04 on wide screens: the page pins and the three panels pass sideways, one after the other
+      // 03-05 on wide screens: the page pins and the three panels pass sideways, one after the other
       const hs = $('[data-hs]'), track = $('[data-hs-track]');
       let side = null;
       if (ctx.conditions.wide && hs && track) {

@@ -116,7 +116,7 @@
           </div>
           <div class="says__item">
             <p class="h-xl" role="presentation">Nichts, was du nicht&nbsp;brauchst.</p>
-            <p class="body-lg">Keine Tickets, Karten oder News. Verspätungen und dein Fußweg sind schon eingerechnet, also zeigt der Bildschirm nur die Bahn, die Haltestelle und wann du losmusst.</p>
+            <p class="body-lg">Keine Tickets, Angebote oder News. Verspätungen und dein Fußweg sind schon eingerechnet, also zeigt der Bildschirm nur die Bahn, die Haltestelle und wann du losmusst.</p>
           </div>
         </div>
       </div>
@@ -157,14 +157,42 @@
     </div>
   </section>
 
-  <!-- ============ 02-04: pinned, scrolled sideways on wide screens (main.js); stacked on phones ============ -->
+  <!-- ============ 02 THE MAP: screen recordings of the app's live map, one phone, four clips ============ -->
+  <section class="map" id="map" aria-labelledby="map-title" data-map>
+    <div class="wrap grid12 map__inner">
+      <div class="map__text">
+        <p class="label">(02) Die Live-Karte</p>
+        <h2 class="h-xl" id="map-title">Sieh deine Bahn kommen.</h2>
+        <p class="body-lg">Die neue Live-Karte zeigt, wie sich die Bahnen durch Leipzig und Berlin bewegen. Die Positionen werden aus Fahrplan und aktuellen Verspätungen berechnet, nicht per GPS.</p>
+        <ul class="map__picks">
+          <li><button type="button" class="map__pick is-on" data-map-pick aria-pressed="true"><b>Ein Tipp vom Startbildschirm</b><span>Öffne die Karte, und sie fliegt in deine Stadt.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" class="map__pick" data-map-pick aria-pressed="false"><b>Leipzig in Bewegung</b><span>Jede Bahn in ihrer Linienfarbe.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" class="map__pick" data-map-pick aria-pressed="false"><b>Tipp auf eine Haltestelle</b><span>Sieh, was als Nächstes fährt und ob es Verspätung hat.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" class="map__pick" data-map-pick aria-pressed="false"><b>Berlin auch</b><span>Dieselbe Karte rund um den Alexanderplatz.</span><i aria-hidden="true"></i></button></li>
+        </ul>
+      </div>
+      <div class="map__device">
+        <div class="phone map__phone">
+          <div class="map__screen" role="img" aria-label="Bildschirmaufnahme der Live-Karte in nextTram: Bahnen als nummerierte Punkte in ihren Linienfarben fahren durch die Straßen">
+            <video class="map__clip is-on" data-map-clip muted playsinline preload="none" poster="assets/video/map/open-poster.jpg"><source src="assets/video/map/open.webm" type="video/webm"><source src="assets/video/map/open.mp4" type="video/mp4"></video>
+            <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/leipzig-poster.jpg"><source src="assets/video/map/leipzig.webm" type="video/webm"><source src="assets/video/map/leipzig.mp4" type="video/mp4"></video>
+            <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/stop-poster.jpg"><source src="assets/video/map/stop.webm" type="video/webm"><source src="assets/video/map/stop.mp4" type="video/mp4"></video>
+            <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/berlin-poster.jpg"><source src="assets/video/map/berlin.webm" type="video/webm"><source src="assets/video/map/berlin.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <p class="device__note mono map__note"><span>In der App aufgenommen &middot; Stadtansichten in 5-facher Geschwindigkeit &middot; Karte &copy; OpenStreetMap</span><button type="button" class="map__pause" data-map-pause data-play="Abspielen" data-pause="Pause">Pause</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03-05: pinned, scrolled sideways on wide screens (main.js); stacked on phones ============ -->
   <div class="hs" data-hs>
   <div class="hs__track" data-hs-track>
-  <!-- 02 WALK -->
+  <!-- 03 WALK -->
   <section class="walk" id="walk" data-walk-section>
     <div class="wrap grid12 walk__inner">
       <div class="walk__text">
-        <p class="label">(02) Dein Tempo</p>
+        <p class="label">(03) Dein Tempo</p>
         <h2 class="h-lg">Niemand kennt deinen Weg so gut wie du.</h2>
         <p class="body-lg">Google Maps schickt dich zur Haustür hinaus und einmal um den Block, im Durchschnittstempo. Deinen Hinterausgang kennt es nicht. In nextTram stellst du deine eigene Gehzeit ein oder stoppst einen echten Weg, und &bdquo;Los in&ldquo; richtet sich danach.</p>
       </div>
@@ -174,11 +202,11 @@
     </div>
   </section>
 
-  <!-- 03 PROBLEM: the app's own race animation -->
+  <!-- 04 PROBLEM: the app's own race animation -->
   <section class="problem" id="problem">
     <div class="wrap grid12 problem__inner">
       <div class="problem__text">
-        <p class="label">(03) Das Problem</p>
+        <p class="label">(04) Das Problem</p>
         <h2 class="h-lg">Andere Apps lassen dich warten.</h2>
         <p class="body-lg">Eine typische ÖPNV-App lässt sich Zeit: Startbildschirm, Angebote, Suchformular, Ladekreisel, und dann eine Liste, aus der du dir alles selbst zusammenrechnen musst. nextTram lädt nur, was du brauchst, und rechnet Verspätungen und deinen Weg schon mit ein. Eine Antwort, sofort.</p>
       </div>
@@ -192,10 +220,10 @@
     </div>
   </section>
 
-  <!-- 04 DELAYS -->
+  <!-- 05 DELAYS -->
   <section class="late" id="late">
     <div class="wrap">
-      <p class="label">(04) Verspätungen</p>
+      <p class="label">(05) Verspätungen</p>
       <h2 class="h-xl late__title">Verspätet? Schon eingerechnet.</h2>
       <div class="eq" data-eq role="img" aria-label="Statt 18:13 plus 4 Minuten Verspätung minus 4 Minuten Fußweg auszurechnen, hörst du: los in 2 Minuten">
         <div class="eq__old mono" aria-hidden="true"><span>18:13</span><span class="eq__delay">+4</span><span>&minus;&nbsp;4&nbsp;Weg</span><span>=&nbsp;?</span></div>
@@ -210,14 +238,14 @@
   </div>
   </div>
 
-  <!-- ============ 05 FILM: run mode (the phone's green screen is a real screenshot of the app in Run) ============ -->
+  <!-- ============ 06 FILM: run mode (the phone's green screen is a real screenshot of the app in Run) ============ -->
   <section class="film film--clear" id="run" data-film>
     <div class="film__frame" data-film-frame>
       <video muted playsinline loop preload="none" poster="assets/video/runmode-poster.jpg" data-src="assets/video/runmode" data-lazy aria-label="Er schaut auf nextTram, sieht „Jetzt rennen“, schnappt seine Tasche, rennt los und erwischt die Bahn, gerade als die Türen schließen."></video>
       <div class="film-tone" aria-hidden="true"></div><div class="fine-grain" aria-hidden="true"></div>
     </div>
     <div class="film__caption wrap">
-      <p class="label label--light">(05) Rennmodus</p>
+      <p class="label label--light">(06) Rennmodus</p>
       <h2 class="h-xl">Es eilt?</h2>
       <p class="body-lg">nextTram zeigt dir auch die Bahnen, die gleich an deiner Haltestelle abfahren. Renn los, dann schaffst du’s.</p>
     </div>
@@ -241,11 +269,11 @@
     </div>
   </div>
 
-  <!-- ============ 06 INTEGRATIONS: one card each, swipe sideways ============ -->
+  <!-- ============ 07 INTEGRATIONS: one card each, swipe sideways ============ -->
   <section class="integr" id="assistants" aria-labelledby="integr-title">
     <div class="wrap integr__head">
       <div>
-        <p class="label">(06) KI-Assistenten</p>
+        <p class="label">(07) KI-Assistenten</p>
         <h2 class="h-lg integr__swap" id="integr-title" data-swap><span class="integr__a">LVB und BVG reden nicht mit deinem Assistenten. <span class="hl">nextTram schon.</span></span><span class="integr__b" aria-hidden="true">Frag den, den du schon nutzt.</span></h2>
       </div>
       <div class="integr__nav">
@@ -299,13 +327,13 @@
     <div class="wrap integr__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
   </section>
 
-  <!-- ============ 07 HOW IT WORKS: the architecture, drawn as a line map, with live numbers ============
+  <!-- ============ 08 HOW IT WORKS: the architecture, drawn as a line map, with live numbers ============
        Every fact here is checked against the app repo (github.com/mateusmorgado/next-tram).
        The call counts load live from the production API (/api/stats); the departures are samples. -->
   <section class="how" id="bridge" aria-labelledby="how-title" data-how>
     <div class="wrap">
       <header class="grid12 how__intro">
-        <p class="label">(07) So funktioniert’s</p>
+        <p class="label">(08) So funktioniert’s</p>
         <h2 class="h-lg" id="how-title">So verbindet sich die App mit deinem Assistenten, ganz ohne Login.</h2>
         <button type="button" class="how__toggle" aria-expanded="false" aria-controls="how-body" data-how-toggle><span data-how-label>Zeig mir, wie</span> <i aria-hidden="true">&darr;</i></button>
       </header>
@@ -678,10 +706,10 @@ Content-Type: text/plain; charset=utf-8
     </div>
   </aside>
 
-  <!-- ============ 08 PRIVACY ============ -->
+  <!-- ============ 09 PRIVACY ============ -->
   <section class="nos" id="private">
     <div class="wrap">
-      <p class="label">(08) Privat von Grund auf</p>
+      <p class="label">(09) Privat von Grund auf</p>
       <p class="nos__line"><span class="nos__no">Kein</span> <span class="nos__words" data-nos aria-hidden="true"><span class="is-on">Login.</span><span>Datenspeicher.</span><span>Konto.</span></span><span class="sr-only">Login, kein Datenspeicher, kein Konto.</span></p>
     </div>
   </section>
