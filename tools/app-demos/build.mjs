@@ -35,5 +35,13 @@ for (const f of ['app-demos.js']) {
   const p = join(out, f);
   writeFileSync(p, readFileSync(p, 'utf8').replaceAll('icons/icon.svg', 'assets/img/icon.svg').replaceAll('NextTram</', 'nextTram</'));
 }
+// "Your pace" runs 1.5x faster on the site than in the app: scale the scene clock's per-frame step.
+{
+  const f = readdirSync(out).find((n) => n.startsWith('scene-') && n.endsWith('.js'));
+  const p = join(out, f), src = readFileSync(p, 'utf8');
+  const rx = /(=Math\.min\(\(\w+-\w+\)\/1e3,\.1\);\w+=\w+,\w+\+=)(\w+)(;)/;
+  if (!rx.test(src)) throw new Error('scene clock not found in ' + f + ': update the speed patch in build.mjs');
+  writeFileSync(p, src.replace(rx, '$1$2*1.5$3'));
+}
 copyFileSync(join(app, 'public/intro.css'), join(out, 'intro.css'));
 console.log('built', out);

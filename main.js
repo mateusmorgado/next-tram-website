@@ -199,7 +199,9 @@
   if (mapSec) {
     const clips = $$('[data-map-clip]', mapSec), picks = $$('[data-map-pick]', mapSec), pause = $('[data-map-pause]', mapSec);
     let k = 0, visible = false, paused = false;
-    const run = () => { if (visible && !paused) tryPlay(clips[k]).catch(() => {}); else clips[k].pause(); };
+    const SPEED = 1.6; // played faster than recorded: city clips 5× × 1.6 = 8×, as the note says
+    clips.forEach(v => { v.defaultPlaybackRate = v.playbackRate = SPEED; });
+    const run = () => { clips[k].playbackRate = SPEED; if (visible && !paused) tryPlay(clips[k]).catch(() => {}); else clips[k].pause(); };
     const setPaused = p => { paused = p; pause.textContent = p ? pause.dataset.play : pause.dataset.pause; };
     const show = n => {
       if (n !== k) {

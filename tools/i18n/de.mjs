@@ -81,8 +81,8 @@ export default [
    '<b>Berlin auch</b><span>Dieselbe Karte rund um den Alexanderplatz.</span>'],
   ['aria-label="Screen recording of the live map in nextTram: trams as numbered dots in their line colours moving along the streets"',
    'aria-label="Bildschirmaufnahme der Live-Karte in nextTram: Bahnen als nummerierte Punkte in ihren Linienfarben fahren durch die Straßen"'],
-  ['Recorded in the app &middot; city clips at 5&times; speed &middot; map &copy; OpenStreetMap',
-   'In der App aufgenommen &middot; Stadtansichten in 5-facher Geschwindigkeit &middot; Karte &copy; OpenStreetMap'],
+  ['Recorded in the app &middot; city clips at 8&times; speed &middot; map &copy; OpenStreetMap',
+   'In der App aufgenommen &middot; Stadtansichten in 8-facher Geschwindigkeit &middot; Karte &copy; OpenStreetMap'],
   ['data-play="Play" data-pause="Pause">Pause<',
    'data-play="Abspielen" data-pause="Pause">Pause<'],
 
