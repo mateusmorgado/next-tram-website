@@ -2,7 +2,7 @@
 //   node tools/app-demos/build.mjs ../next-tram
 // Needs the app repo checked out with its dependencies installed (npm ci): it uses the app's
 // esbuild and three.js. The output is committed, so the site itself still has no build step.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
