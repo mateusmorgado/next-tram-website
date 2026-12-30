@@ -2,7 +2,7 @@
 //   node tools/app-demos/build.mjs ../next-tram
 // Needs the app repo checked out with its dependencies installed (npm ci): it uses the app's
 // esbuild and three.js. The output is committed, so the site itself still has no build step.
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,9 @@ const app = resolve(process.argv[2] || join(site, '../next-tram'));
 const esbuild = createRequire(join(app, 'package.json'))('esbuild');
 const out = join(site, 'assets/app-demos');
 mkdirSync(out, { recursive: true });
+for (const f of readdirSync(out)) {
+  if (/^(chunk|scene)-.*\.js$/.test(f)) rmSync(join(out, f));
+}
 
 const appSrc = join(app, 'src');
 await esbuild.build({
@@ -43,5 +46,8 @@ for (const f of ['app-demos.js']) {
   if (!rx.test(src)) throw new Error('scene clock not found in ' + f + ': update the speed patch in build.mjs');
   writeFileSync(p, src.replace(rx, '$1$2*1.5$3'));
 }
-copyFileSync(join(app, 'public/intro.css'), join(out, 'intro.css'));
+const introCss = existsSync(join(app, 'src/styles/intro.css'))
+  ? join(app, 'src/styles/intro.css')
+  : join(app, 'public/intro.css');
+copyFileSync(introCss, join(out, 'intro.css'));
 console.log('built', out);

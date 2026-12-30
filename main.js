@@ -4,7 +4,17 @@
   'use strict';
   const doc = document.documentElement;
   doc.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mqReduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const readSavedMotion = () => {
+    try {
+      const v = localStorage.getItem('nt:motion');
+      return v === 'paused' || v === 'running' ? v : null;
+    } catch (e) { return null; }
+  };
+  let savedMotion = readSavedMotion();
+  let motionPaused = savedMotion ? savedMotion === 'paused' : mqReduce.matches;
+  const reduce = motionPaused;
+  doc.dataset.motion = motionPaused ? 'paused' : 'running';
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const motion = hasGsap && !reduce;
   const $ = (s, r = document) => r.querySelector(s);
@@ -15,12 +25,59 @@
   const DE = (doc.lang || '').toLowerCase().startsWith('de');
   const L = DE ? {
     num: 'de-DE', count: 'de-DE', now: 'jetzt', show: 'Zeig mir, wie', hide: 'Ausblenden',
+    pause: 'Pause', play: 'Abspielen', pauseMotion: 'Bewegung pausieren', resumeMotion: 'Bewegung fortsetzen',
     min: n => `${n} Min.`, walk: n => `${n} Min. Fußweg`, leaveNow: 'Jetzt los', leaveIn: n => `Los in ${n} Min.`,
     statsDown: 'Die Live-Zahlen sind gerade nicht erreichbar. Sie kommen von <a class="mono" href="https://app.nexttram.morgado.tech/api/stats" target="_blank" rel="noopener">/api/stats</a>, ein Redis-Zähler pro Funktion und Tag.'
   } : {
     num: 'en-GB', count: 'en-US', now: 'now', show: 'Show me how', hide: 'Hide',
+    pause: 'Pause', play: 'Play', pauseMotion: 'Pause motion', resumeMotion: 'Resume motion',
     min: n => `${n} min`, walk: n => `${n} min walk`, leaveNow: 'Leave now', leaveIn: n => `Leave in ${n} min`,
     statsDown: 'The live counts can&rsquo;t be reached right now. They come from <a class="mono" href="https://app.nexttram.morgado.tech/api/stats" target="_blank" rel="noopener">/api/stats</a>, one Redis counter per function and day.'
+  };
+  const motionBtn = $('[data-motion-toggle]');
+  const motionListeners = new Set();
+  const onMotionChange = fn => { motionListeners.add(fn); return () => motionListeners.delete(fn); };
+  const syncMotionBtn = () => {
+    if (!motionBtn) return;
+    motionBtn.setAttribute('aria-pressed', String(motionPaused));
+    const txt = motionPaused ? (motionBtn.dataset.play || L.resumeMotion) : (motionBtn.dataset.pause || L.pauseMotion);
+    motionBtn.setAttribute('aria-label', txt);
+    motionBtn.setAttribute('title', txt);
+    const lab = $('[data-motion-label]', motionBtn);
+    if (lab) lab.textContent = txt;
+  };
+  const setMotionPaused = (next, persist = false) => {
+    if (persist) {
+      savedMotion = next ? 'paused' : 'running';
+      try { localStorage.setItem('nt:motion', savedMotion); } catch (e) {}
+    }
+    const changed = motionPaused !== next;
+    motionPaused = next;
+    doc.dataset.motion = motionPaused ? 'paused' : 'running';
+    syncMotionBtn();
+    if (changed) {
+      motionListeners.forEach(fn => fn(motionPaused));
+      window.dispatchEvent(new CustomEvent('nt:motion-change', { detail: { paused: motionPaused } }));
+    }
+  };
+  syncMotionBtn();
+  if (motionBtn) motionBtn.addEventListener('click', () => setMotionPaused(!motionPaused, true));
+  try {
+    const onMqChange = e => { if (!savedMotion) setMotionPaused(e.matches, false); };
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', onMqChange);
+    else if (mqReduce.addListener) mqReduce.addListener(onMqChange);
+  } catch (e) {}
+  const syncPauseBtn = (btn, paused) => {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(paused));
+    const aria = paused ? btn.dataset.labelPlay : btn.dataset.labelPause;
+    if (aria) {
+      btn.setAttribute('aria-label', aria);
+      btn.setAttribute('title', aria);
+    }
+    if (!$('svg', btn)) {
+      btn.textContent = paused ? (btn.dataset.play || L.play) : (btn.dataset.pause || L.pause);
+    }
   };
   // the EN/DE switch: remember the choice (index.html then stops sending German browsers to de.html) and keep the section
   $$('[data-lang]').forEach(a => a.addEventListener('click', () => {
@@ -39,8 +96,8 @@
 
   /* ---------- video sources: 720p on small screens or data saver ---------- */
   const small = matchMedia('(max-width: 1199px)').matches || (navigator.connection && navigator.connection.saveData);
-  const load = v => { if (reduce) return; if (v && !v.getAttribute('src')) { v.src = `${v.dataset.src}-${small ? 720 : 1080}.mp4`; } };
-  const tryPlay = v => { if (reduce || !v) return Promise.reject(); const p = v.play(); return p && p.catch ? p : Promise.resolve(); };
+  const load = (v, manual = false) => { if (motionPaused && !manual) return; if (v && !v.getAttribute('src') && v.dataset.src) { v.src = `${v.dataset.src}-${small ? 720 : 1080}.mp4`; } };
+  const tryPlay = (v, manual = false) => { if ((motionPaused && !manual) || !v) return Promise.reject(); const p = v.play(); return p && p.catch ? p : Promise.resolve(); };
 
   /* ---------- intro: the hand-off ----------
      The inline script at the top of <body> decides whether the intro plays (html.js-intro), starts
@@ -135,43 +192,74 @@
   }));
 
   if (heroV) {
-    load(heroV);
-    tryPlay(heroV).catch(() => { autoplayOk = false; });
-    setChapter(0);
+    const heroReel = $('[data-reel]');
+    const heroPauseBtn = $('[data-hero-pause]');
+    let heroManual = null; // null = follow global motion, 'play' | 'pause' = local override
+    let heroRaf = 0;
+    const heroIsPaused = () => (heroManual !== null ? heroManual === 'pause' : motionPaused);
+    const syncHero = (manual = false) => {
+      const p = heroIsPaused();
+      syncPauseBtn(heroPauseBtn, p);
+      if (heroReel) heroReel.classList.toggle('is-paused', p);
+      if (p) {
+        heroV.pause();
+        cancelAnimationFrame(heroRaf);
+        heroRaf = 0;
+      } else {
+        load(heroV, manual || heroManual === 'play');
+        if (reelVisible) {
+          autoplayOk = true;
+          tryPlay(heroV, manual || heroManual === 'play').catch(() => { autoplayOk = false; });
+        }
+        if (!heroRaf) heroRaf = requestAnimationFrame(loop);
+      }
+    };
     const loop = now => {
+      heroRaf = 0;
+      if (heroIsPaused()) return;
       const d = dur();
       const t = autoplayOk && !heroV.paused ? heroV.currentTime : ((now - t0) / 1000) % d;
       if (!reelVisible) t0 = now - t * 1000;
-      if (!reduce) setChapter(chapterAt(t));
+      setChapter(chapterAt(t));
       chapters.forEach((c, k) => {
         const bar = c.querySelector('i'); if (!bar) return;
         const s = CUES[k], e = CUES[k + 1] || d;
         bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (t - s) / (e - s)))})`;
       });
       if (vt) vt.textContent = mmss(Math.max(0, d - t)); // real seconds, 0:00 as the film ends
-      requestAnimationFrame(loop);
+      heroRaf = requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    setChapter(0);
+    syncHero(false);
+    if (heroPauseBtn) heroPauseBtn.addEventListener('click', () => {
+      heroManual = heroIsPaused() ? 'play' : 'pause';
+      syncHero(heroManual === 'play');
+    });
+    onMotionChange(() => { heroManual = null; syncHero(false); });
     new IntersectionObserver(([e]) => {
       reelVisible = e.isIntersecting;
-      if (reelVisible) tryPlay(heroV).catch(() => {}); else heroV.pause();
+      if (reelVisible && !heroIsPaused()) tryPlay(heroV, heroManual === 'play').catch(() => {});
+      else heroV.pause();
     }, { threshold: 0.05 }).observe($('[data-hero]'));
   }
 
   /* ---------- 09: No login. / No database. / No account. ---------- */
   const nos = $('[data-nos]');
-  if (nos && !reduce) {
-    const words = $$('span', nos); let k = 0, timer = null;
+  if (nos) {
+    const words = $$('span', nos); let k = 0, timer = null, nosVis = false;
     const step = () => {
+      if (motionPaused) return;
       const prev = words[k]; k = (k + 1) % words.length;
       prev.classList.remove('is-on'); prev.classList.add('is-out');
       words[k].classList.remove('is-out'); words[k].classList.add('is-on');
       setTimeout(() => prev.classList.remove('is-out'), 650);
     };
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = setInterval(step, 2200);
-      else if (!e.isIntersecting) { clearInterval(timer); timer = null; }
-    }).observe(nos);
+    const syncNos = () => {
+      if (nosVis && !motionPaused && !timer) timer = setInterval(step, 2200);
+      else if ((!nosVis || motionPaused) && timer) { clearInterval(timer); timer = null; }
+    };
+    onMotionChange(syncNos);
+    new IntersectionObserver(([e]) => { nosVis = e.isIntersecting; syncNos(); }).observe(nos);
   }
 
   /* ---------- integrations heading: the "why" line turns into the ask ---------- */
@@ -188,22 +276,54 @@
   }
 
   /* ---------- lazy films ---------- */
-  const lazyIO = new IntersectionObserver(entries => entries.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { load(v); tryPlay(v).catch(() => {}); } else if (!v.paused) v.pause();
-  }), { rootMargin: '300px 0px' });
-  $$('video[data-lazy]').forEach(v => lazyIO.observe(v));
+  $$('video[data-lazy]').forEach(v => {
+    const filmSec = v.closest('[data-film]');
+    const frame = filmSec && $('[data-film-frame]', filmSec);
+    const btn = filmSec && $('[data-film-pause]', filmSec);
+    let visible = false;
+    let manual = null; // null = follow global motion, 'play' | 'pause' = local override
+    const isPaused = () => (manual !== null ? manual === 'pause' : motionPaused);
+    const sync = (isManualPlay = false) => {
+      const p = isPaused();
+      syncPauseBtn(btn, p);
+      if (frame) frame.classList.toggle('is-paused', p);
+      if (p) {
+        if (!v.paused) v.pause();
+      } else if (visible || isManualPlay) {
+        load(v, isManualPlay || manual === 'play');
+        tryPlay(v, isManualPlay || manual === 'play').catch(() => {});
+      }
+    };
+    sync(false);
+    if (btn) btn.addEventListener('click', () => {
+      manual = isPaused() ? 'play' : 'pause';
+      sync(manual === 'play');
+    });
+    onMotionChange(() => { manual = null; sync(false); });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !isPaused()) { load(v, manual === 'play'); tryPlay(v, manual === 'play').catch(() => {}); }
+      else if (!visible && !v.paused) v.pause();
+    }, { rootMargin: '300px 0px' }).observe(v);
+  });
 
   /* ---------- 02 the live map: one clip plays, then hands over to the next ---------- */
   const mapSec = $('[data-map]');
   if (mapSec) {
     const clips = $$('[data-map-clip]', mapSec), picks = $$('[data-map-pick]', mapSec), pause = $('[data-map-pause]', mapSec);
-    let k = 0, visible = false, paused = false;
+    let k = 0, visible = false, paused = motionPaused, manualPlay = false;
     const SPEED = 1.6; // played faster than recorded: city clips 5× × 1.6 = 8×, as the note says
     clips.forEach(v => { v.defaultPlaybackRate = v.playbackRate = SPEED; });
-    const run = () => { clips[k].playbackRate = SPEED; if (visible && !paused) tryPlay(clips[k]).catch(() => {}); else clips[k].pause(); };
-    const setPaused = p => { paused = p; pause.textContent = p ? pause.dataset.play : pause.dataset.pause; };
-    const show = n => {
+    const run = (manual = false) => {
+      clips[k].playbackRate = SPEED;
+      if ((visible || manual) && !paused) tryPlay(clips[k], manual || manualPlay).catch(() => {});
+      else clips[k].pause();
+    };
+    const setPaused = p => {
+      paused = p;
+      syncPauseBtn(pause, p);
+    };
+    const show = (n, manual = false) => {
       if (n !== k) {
         clips[k].pause(); clips[k].classList.remove('is-on');
         picks[k].classList.remove('is-on'); picks[k].setAttribute('aria-pressed', 'false'); picks[k].style.setProperty('--p', 0);
@@ -212,19 +332,26 @@
         picks[k].classList.add('is-on'); picks[k].setAttribute('aria-pressed', 'true');
       }
       if (clips[k].readyState) clips[k].currentTime = 0;
-      run();
+      run(manual);
     };
+    setPaused(paused);
     clips.forEach((v, i) => {
-      v.addEventListener('ended', () => { if (i === k) show((k + 1) % clips.length); });
+      v.addEventListener('ended', () => { if (i === k && !paused) show((k + 1) % clips.length, manualPlay); });
       v.addEventListener('timeupdate', () => { if (i === k && v.duration) picks[i].style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
     });
-    picks.forEach((b, i) => b.addEventListener('click', () => { setPaused(false); show(i); }));
-    pause.addEventListener('click', () => { setPaused(!paused); run(); });
+    picks.forEach((b, i) => b.addEventListener('click', () => { manualPlay = true; setPaused(false); show(i, true); }));
+    pause.addEventListener('click', () => {
+      const next = !paused;
+      manualPlay = !next;
+      setPaused(next);
+      run(!next);
+    });
+    onMotionChange(p => { manualPlay = false; setPaused(p); run(false); });
     new IntersectionObserver(([e], io) => {
       if (!e.isIntersecting) return;
       io.disconnect(); clips.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; });
     }, { rootMargin: '600px 0px' }).observe(mapSec);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.15 }).observe($('.map__screen', mapSec));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(false); }, { threshold: 0.15 }).observe($('.map__screen', mapSec));
   }
 
   /* ---------- smooth scroll ---------- */
@@ -335,17 +462,29 @@
 
   /* ---------- ticker reacts to scroll speed ---------- */
   const mq = $('[data-marquee]');
-  if (mq && mq.getAnimations && !reduce) {
-    let vel = 0, prevY = scrollY; const mqVis = seen(mq);
-    const anim = mq.getAnimations()[0];
+  if (mq && mq.getAnimations) {
+    let vel = 0, prevY = scrollY, mRaf = 0; const mqVis = seen(mq);
     const mLoop = () => {
-      if (!mqVis.on) { prevY = scrollY; requestAnimationFrame(mLoop); return; }
+      mRaf = 0;
+      if (motionPaused) return;
+      if (!mqVis.on) { prevY = scrollY; mRaf = requestAnimationFrame(mLoop); return; }
       const y = scrollY; const d = y - prevY; prevY = y;
       vel += (d - vel) * 0.1;
+      const anim = mq.getAnimations()[0];
       if (anim) anim.playbackRate = (vel < -0.5 ? -1 : 1) * (1 + Math.min(6, Math.abs(vel) / 6));
-      requestAnimationFrame(mLoop);
+      mRaf = requestAnimationFrame(mLoop);
     };
-    requestAnimationFrame(mLoop);
+    const syncMarquee = () => {
+      if (motionPaused) {
+        cancelAnimationFrame(mRaf); mRaf = 0;
+        vel = 0;
+      } else if (!mRaf) {
+        prevY = scrollY;
+        mRaf = requestAnimationFrame(mLoop);
+      }
+    };
+    syncMarquee();
+    onMotionChange(syncMarquee);
   }
 
   /* ---------- ticker counts down like a real stop display ----------
@@ -365,12 +504,18 @@
     const list = [...routes.values()];
     const show = (r, txt) => r.els.forEach(em => {
       em.textContent = txt;
-      if (reduce) return;
+      if (motionPaused) return;
       em.classList.remove('is-tick'); void em.offsetWidth; em.classList.add('is-tick');
     });
     const mqVis = seen(mq);
-    let last = null;
+    let last = null, tickerTimer = null;
+    const schedule = delay => {
+      if (motionPaused) return;
+      tickerTimer = setTimeout(step, delay);
+    };
     const step = () => {
+      tickerTimer = null;
+      if (motionPaused) return;
       if (mqVis.on && !document.hidden && list.length) {
         // prefer a different departure than last time, and one that isn't already at "now"
         const pool = list.filter(r => r !== last && r.min > 0);
@@ -385,9 +530,14 @@
         show(r, r.min === 0 ? L.now : r.min + ' min');
         last = r;
       }
-      setTimeout(step, 6000 + Math.random() * 5000);
+      schedule(6000 + Math.random() * 5000);
     };
-    setTimeout(step, 5000);
+    const syncTicker = () => {
+      if (motionPaused) { clearTimeout(tickerTimer); tickerTimer = null; }
+      else if (!tickerTimer) schedule(5000);
+    };
+    syncTicker();
+    onMotionChange(syncTicker);
   }
 
   /* ---------- 04 how it works: line map, live call counts, small reveals ---------- */
@@ -536,13 +686,20 @@
 
   /* ---------- (01) the message changes while the section is on screen ---------- */
   const says = $$('.says__item');
-  if (says.length > 1 && !reduce) {
+  if (says.length > 1) {
     const saysVis = seen($('[data-says]'));
-    let si = 0;
-    setInterval(() => {
-      if (!saysVis.on) return;
-      says[si].classList.remove('is-on'); si = (si + 1) % says.length; says[si].classList.add('is-on');
-    }, 4500);
+    let si = 0, saysTimer = null;
+    const syncSays = () => {
+      if (motionPaused) { clearInterval(saysTimer); saysTimer = null; }
+      else if (!saysTimer) {
+        saysTimer = setInterval(() => {
+          if (!saysVis.on || motionPaused) return;
+          says[si].classList.remove('is-on'); si = (si + 1) % says.length; says[si].classList.add('is-on');
+        }, 4500);
+      }
+    };
+    syncSays();
+    onMotionChange(syncSays);
   }
 
   /* ---------- app demo: two stops checked in parallel ---------- */
@@ -557,10 +714,9 @@
     ];
     const W = { ghost: $('[data-w-ghost]'), stop: $('[data-w-stop]'), line: $('[data-w-line]'), dest: $('[data-w-dest]'), time: $('[data-w-time]'), leave: $('[data-w-leave]') };
     const cards = $$('[data-stopcard]');
-    let last = performance.now();
-    const SPEED = reduce ? 0 : 1; // a live timer: one second per second
-    const step = () => {
-      const now = performance.now(); const dt = (now - last) / 1000 * SPEED; last = now;
+    let last = performance.now(), appTimer = null;
+    const step = (advance = true) => {
+      const now = performance.now(); const dt = advance && !motionPaused ? (now - last) / 1000 : 0; last = now;
       STOPS.forEach(s => { s.next -= dt; while (s.next < s.walk * 60) s.next += s.every; });
       const best = STOPS.reduce((a, b) => (b.next < a.next ? b : a));
       STOPS.forEach((s, i) => {
@@ -580,7 +736,16 @@
       }
     };
     const appVis = seen($('.device'));
-    step(); setInterval(() => { if (appVis.on) step(); else last = performance.now(); }, 250);
+    step(false);
+    const syncApp = () => {
+      if (motionPaused) { clearInterval(appTimer); appTimer = null; }
+      else if (!appTimer) {
+        last = performance.now();
+        appTimer = setInterval(() => { if (appVis.on && !motionPaused) step(true); else last = performance.now(); }, 250);
+      }
+    };
+    syncApp();
+    onMotionChange(syncApp);
   }
 
   /* ---------- scroll choreography (GSAP) ---------- */
