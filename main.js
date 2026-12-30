@@ -41,8 +41,10 @@
     if (!motionBtn) return;
     motionBtn.setAttribute('aria-pressed', String(motionPaused));
     const txt = motionPaused ? (motionBtn.dataset.play || L.resumeMotion) : (motionBtn.dataset.pause || L.pauseMotion);
+    motionBtn.setAttribute('aria-label', txt);
+    motionBtn.setAttribute('title', txt);
     const lab = $('[data-motion-label]', motionBtn);
-    if (lab) lab.textContent = txt; else motionBtn.textContent = txt;
+    if (lab) lab.textContent = txt;
   };
   const setMotionPaused = (next, persist = false) => {
     if (persist) {
@@ -68,9 +70,14 @@
   const syncPauseBtn = (btn, paused) => {
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(paused));
-    btn.textContent = paused ? (btn.dataset.play || L.play) : (btn.dataset.pause || L.pause);
     const aria = paused ? btn.dataset.labelPlay : btn.dataset.labelPause;
-    if (aria) btn.setAttribute('aria-label', aria);
+    if (aria) {
+      btn.setAttribute('aria-label', aria);
+      btn.setAttribute('title', aria);
+    }
+    if (!$('svg', btn)) {
+      btn.textContent = paused ? (btn.dataset.play || L.play) : (btn.dataset.pause || L.pause);
+    }
   };
   // the EN/DE switch: remember the choice (index.html then stops sending German browsers to de.html) and keep the section
   $$('[data-lang]').forEach(a => a.addEventListener('click', () => {
