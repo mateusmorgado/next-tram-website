@@ -15,9 +15,15 @@ export default [
   ['<a href="#walk">Your pace</a>', '<a href="#walk">Dein Tempo</a>'],
   ['<a href="#app">The app</a>', '<a href="#app">Die App</a>'],
   ['<span>AI integrations</span>', '<span>KI-Assistenten</span>'],
+  ['data-pause="Pause motion" data-play="Resume motion"', 'data-pause="Bewegung pausieren" data-play="Bewegung fortsetzen"'],
+  ['<span data-motion-label>Pause motion</span>', '<span data-motion-label>Bewegung pausieren</span>'],
   ['rel="noopener">Open the app</a>', 'rel="noopener">App öffnen</a>'],
 
   // ---------- hero ----------
+  ['aria-label="Three-part silent film: asking for the next tram, checking the leave-by timer on phone and watch, and boarding the tram just in time."',
+   'aria-label="Dreiteiliger Stummfilm: nach der nächsten Bahn fragen, den Countdown auf Handy und Uhr prüfen und rechtzeitig in die Bahn einsteigen."'],
+  ['data-label-play="Play hero video" data-label-pause="Pause hero video" aria-label="Pause hero video"',
+   'data-label-play="Hero-Video abspielen" data-label-pause="Hero-Video pausieren" aria-label="Hero-Video pausieren"'],
   ['<span class="word">Just</span> <span class="word serif">ask.</span>', '<span class="word">Frag</span> <span class="word serif">einfach.</span>'],
   ['<strong>nextTram</strong> tells you when to leave for your tram. Delays and your walk are already counted.',
    '<strong>nextTram</strong> sagt dir, wann du zu deiner Bahn losmusst. Verspätungen und dein Fußweg sind schon eingerechnet.'],
@@ -83,8 +89,10 @@ export default [
    'aria-label="Bildschirmaufnahme der Live-Karte in nextTram: Bahnen als nummerierte Punkte in ihren Linienfarben fahren durch die Straßen"'],
   ['Recorded in the app &middot; city clips at 8&times; speed &middot; map &copy; OpenStreetMap',
    'In der App aufgenommen &middot; Stadtansichten in 8-facher Geschwindigkeit &middot; Karte &copy; OpenStreetMap'],
-  ['data-play="Play" data-pause="Pause">Pause<',
-   'data-play="Abspielen" data-pause="Pause">Pause<'],
+  ['data-label-play="Play live map video" data-label-pause="Pause live map video" aria-label="Pause live map video"',
+   'data-label-play="Live-Karten-Video abspielen" data-label-pause="Live-Karten-Video pausieren" aria-label="Live-Karten-Video pausieren"'],
+  ['data-play="Play" data-pause="Pause"',
+   'data-play="Abspielen" data-pause="Pause"'],
 
   // ---------- ticker ----------
   ['aria-label="Live-style ticker of upcoming trams in Leipzig and Berlin."', 'aria-label="Anzeigetafel mit den nächsten Bahnen in Leipzig und Berlin."'],
@@ -226,6 +234,8 @@ export default [
   ['(06) Run mode', '(06) Rennmodus'],
   ['<h2 class="h-xl">In a hurry?</h2>', '<h2 class="h-xl">Es eilt?</h2>'],
   ['nextTram shows the trams that are just leaving your stop. Run to make it.', 'nextTram zeigt dir auch die Bahnen, die gleich an deiner Haltestelle abfahren. Renn los, dann schaffst du’s.'],
+  ['data-label-play="Play run mode video" data-label-pause="Pause run mode video" aria-label="Pause run mode video"',
+   'data-label-play="Rennmodus-Video abspielen" data-label-pause="Rennmodus-Video pausieren" aria-label="Rennmodus-Video pausieren"'],
 
   // ---------- 04 walk ----------
   ['(03) Your pace', '(03) Dein Tempo'],

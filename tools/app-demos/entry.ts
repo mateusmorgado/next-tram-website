@@ -7,14 +7,36 @@ import { mountFast } from '@app/app/screens/intro/demo-fast.ts';
 import { mountScene } from '@app/app/screens/intro/demo-scene.ts';
 import type { DemoContext, IntroScene } from '@app/app/screens/intro/helpers.ts';
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMotionPaused = () => {
+  const state = document.documentElement.dataset.motion;
+  if (state === 'paused') return true;
+  if (state === 'running') return false;
+  return matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
+
+let motionPaused = isMotionPaused();
+const motionListeners = new Set<(paused: boolean) => void>();
+window.addEventListener('nt:motion-change', (e) => {
+  const next = Boolean((e as CustomEvent<{ paused?: boolean }>).detail?.paused);
+  if (next === motionPaused) return;
+  motionPaused = next;
+  motionListeners.forEach((fn) => fn(motionPaused));
+});
 
 function context(): DemoContext {
   let scene: IntroScene | null = null;
   let pending: Promise<IntroScene | null> | null = null;
+  const reduced = isMotionPaused();
   return {
     reduced,
     dark: true,
+    get paused() {
+      return motionPaused;
+    },
+    onPauseChange(fn) {
+      motionListeners.add(fn);
+      return () => motionListeners.delete(fn);
+    },
     scene(host: HTMLElement) {
       pending ||= import('@app/app/screens/intro/scene.ts')
         .then((mod) => {
@@ -50,15 +72,13 @@ const race = document.querySelector<HTMLElement>('[data-demo="fast"]');
 const taps = document.querySelector<HTMLElement>('[data-taps]');
 if (race) {
   whileVisible(race, (ctx) => {
-    if (ctx.reduced) {
-      const stop = mountFast(race, ctx);
-      taps?.classList.add('is-on');
-      return stop;
-    }
     let stopRace: (() => void) | null = null;
     let timer = 0;
     let watch: MutationObserver | null = null;
+    let inTaps = false;
+
     const run = () => {
+      inTaps = false;
       taps?.classList.remove('is-on');
       stopRace = mountFast(race, ctx);
       const root = race.querySelector('.in-race');
@@ -66,13 +86,37 @@ if (race) {
         if (!root?.classList.contains('fading')) return;
         watch?.disconnect();
         stopRace?.(); stopRace = null;
+        inTaps = true;
         taps?.classList.add('is-on');
-        timer = window.setTimeout(run, 4200);
+        if (!ctx.paused) timer = window.setTimeout(run, 4200);
       });
       if (root) watch.observe(root, { attributes: true, attributeFilter: ['class'] });
     };
-    run();
-    return () => { watch?.disconnect(); stopRace?.(); clearTimeout(timer); taps?.classList.remove('is-on'); };
+
+    const offPause = ctx.onPauseChange?.((p) => {
+      if (p) {
+        clearTimeout(timer);
+        timer = 0;
+      } else if (inTaps) {
+        run();
+      }
+    });
+
+    if (ctx.paused) {
+      stopRace = mountFast(race, ctx);
+      inTaps = true;
+      taps?.classList.add('is-on');
+    } else {
+      run();
+    }
+
+    return () => {
+      offPause?.();
+      watch?.disconnect();
+      stopRace?.();
+      clearTimeout(timer);
+      taps?.classList.remove('is-on');
+    };
   });
 }
 

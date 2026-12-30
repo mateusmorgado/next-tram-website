@@ -42,10 +42,17 @@
 <script>
 (function (h) {
   if (h.hasAttribute('data-lang-redirect')) return; // on the way to de.html: let the intro play there
-  // play once per visit (or with ?intro), never with reduced motion
+  var savedMotion = null;
+  try { savedMotion = localStorage.getItem('nt:motion'); } catch (e) {}
+  var prefersReduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (savedMotion === 'paused' || (!savedMotion && prefersReduced)) {
+    h.dataset.motion = 'paused';
+    return;
+  }
+  // play once per visit (or with ?intro), never with reduced or paused motion
   var seen = false, force = /[?&]intro\b/.test(location.search);
   try { seen = !!sessionStorage.getItem('nt:intro'); sessionStorage.setItem('nt:intro', '1'); } catch (e) {}
-  if ((seen && !force) || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if ((seen && !force) || !window.matchMedia) return;
   h.classList.add('js-intro');
   // any click, key, wheel or touch skips it
   var on = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
@@ -77,6 +84,7 @@
     <a href="#walk">Your pace</a>
     <a href="#bridge">How it works</a>
     <a class="nav__alexa" href="#assistants"><i></i><span>AI integrations</span></a>
+    <button type="button" class="nav__motion" data-motion-toggle aria-pressed="false" data-pause="Pause motion" data-play="Resume motion"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect class="ico-p" x="3" y="2.5" width="3.5" height="11" rx="1"/><rect class="ico-p" x="9.5" y="2.5" width="3.5" height="11" rx="1"/><polygon class="ico-r" points="4,2.5 13.5,8 4,13.5"/></svg><span data-motion-label>Pause motion</span></button>
     <span class="nav__lang" role="group" aria-label="Language / Sprache"><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="de.html" hreflang="de" lang="de" data-lang="de">DE</a></span>
     <a class="nav__cta" href="https://app.nexttram.morgado.tech/" target="_blank" rel="noopener">Open the app</a>
   </nav>
@@ -88,13 +96,14 @@
   <section class="hero" data-hero>
     <div class="hero__reel" data-reel>
       <figure class="reel__clip">
-        <video muted playsinline loop preload="metadata" poster="assets/video/hero-poster.jpg" data-src="assets/video/hero" data-hero-video></video>
+        <video muted playsinline loop preload="metadata" poster="assets/video/hero-poster.jpg" data-src="assets/video/hero" data-hero-video aria-label="Three-part silent film: asking for the next tram, checking the leave-by timer on phone and watch, and boarding the tram just in time."></video>
       </figure>
       <div class="film-tone" aria-hidden="true"></div><div class="fine-grain" aria-hidden="true"></div>
       <div class="hero__shade" aria-hidden="true"></div>
     </div>
 
     <div class="hero__inner">
+      <button type="button" class="video-pause hero__pause mono" data-hero-pause aria-pressed="false" data-play="Play" data-pause="Pause" data-label-play="Play hero video" data-label-pause="Pause hero video" aria-label="Pause hero video">Pause</button>
 
       <h1 class="hero__title" data-hero-title>
         <span class="line"><span class="word">Just</span> <span class="word serif">ask.</span></span>
@@ -195,7 +204,7 @@
             <video class="map__clip" data-map-clip muted playsinline preload="none" data-poster="assets/video/map/berlin-poster.jpg"><source src="assets/video/map/berlin.webm" type="video/webm"><source src="assets/video/map/berlin.mp4" type="video/mp4"></video>
           </div>
         </div>
-        <p class="device__note mono map__note"><span>Recorded in the app &middot; city clips at 8&times; speed &middot; map &copy; OpenStreetMap</span><button type="button" class="map__pause" data-map-pause data-play="Play" data-pause="Pause">Pause</button></p>
+        <p class="device__note mono map__note"><span>Recorded in the app &middot; city clips at 8&times; speed &middot; map &copy; OpenStreetMap</span><button type="button" class="map__pause" data-map-pause aria-pressed="false" data-play="Play" data-pause="Pause" data-label-play="Play live map video" data-label-pause="Pause live map video" aria-label="Pause live map video">Pause</button></p>
       </div>
     </div>
   </section>
@@ -263,6 +272,7 @@
       <p class="label label--light">(06) Run mode</p>
       <h2 class="h-xl">In a hurry?</h2>
       <p class="body-lg">nextTram shows the trams that are just leaving your stop. Run to make it.</p>
+      <button type="button" class="video-pause film__pause mono" data-film-pause aria-pressed="false" data-play="Play" data-pause="Pause" data-label-play="Play run mode video" data-label-pause="Pause run mode video" aria-label="Pause run mode video">Pause</button>
     </div>
   </section>
 
